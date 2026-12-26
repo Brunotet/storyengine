@@ -1,0 +1,49 @@
+name: render-story
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: path of the shot list json in this repo
+        default: story_shepherd.json
+      fps:
+        default: "12"
+      size:
+        default: 640x360
+      shots:
+        default: all
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6
+      - run: pip install -r requirements.txt
+      - name: Fetch free rigged models
+        run: |
+          mkdir -p models
+          B=https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf
+          for f in Xbot Soldier Michelle; do curl -L --fail -o models/$f.glb $B/$f.glb; done
+          curl -L --fail -o models/RobotExpressive.glb $B/RobotExpressive/RobotExpressive.glb
+      - name: Bake the clip library
+        run: python build_library.py -- --models models --out library
+      - name: Render
+        run: python director.py -- --story "${{ inputs.story }}" --lib library --models models --out out --fps ${{ inputs.fps }} --size ${{ inputs.size }} --shots "${{ inputs.shots }}"
+      - name: Assemble video
+        run: |
+          fps=${{ inputs.fps }}
+          for d in out/*/; do
+            s=$(basename $d)
+            ffmpeg -y -loglevel error -framerate $fps -i out/$s/f_%04d.png -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -crf 20 out/$s.mp4
+            echo "file '$s.mp4'" >> out/list.txt
+          done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/story.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-video
+          path: |
+            out/story.mp4
+            out/report.json
