@@ -14,14 +14,14 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pillow
       - name: Fetch free rigged models
         run: |
           mkdir -p models
@@ -41,9 +41,29 @@ jobs:
             echo "file '$s.mp4'" >> out/list.txt
           done
           ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/story.mp4
+      - name: Contact sheets and report
+        run: |
+          python - <<'EOF'
+          import os, glob
+          from PIL import Image, ImageDraw
+          os.makedirs('out/sheets', exist_ok=True)
+          for d in sorted(glob.glob('out/*/')):
+              f = sorted(glob.glob(d + 'f_*.png'))
+              if not f:
+                  continue
+              n = os.path.basename(d.rstrip('/'))
+              sheet = Image.new('RGB', (960, 360))
+              for i in range(6):
+                  im = Image.open(f[round(i * (len(f) - 1) / 5)]).convert('RGB').resize((320, 180))
+                  sheet.paste(im, (i % 3 * 320, i // 3 * 180))
+              ImageDraw.Draw(sheet).text((6, 4), n + ' ' + str(len(f)) + 'f', fill=(255, 255, 0))
+              sheet.save('out/sheets/' + n + '.jpg', quality=75)
+          EOF
+          head -c 3000 out/report.json
       - uses: actions/upload-artifact@v4
         with:
           name: story-video
           path: |
             out/story.mp4
             out/report.json
+            out/sheets
