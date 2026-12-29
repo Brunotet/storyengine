@@ -252,7 +252,7 @@ GESTURES = {  # bone -> (forward, right, up) direction to aim at; s is a -1..1 o
     "wave": lambda s: {"RightArm": (0.45, 0.6, 0.65), "RightForeArm": (0.2 + 0.55 * s, 0.1, 1.0)},
     "wave_left": lambda s: {"LeftArm": (0.45, -0.6, 0.65), "LeftForeArm": (0.2 + 0.55 * s, -0.1, 1.0)},
     "offer": lambda s: {"RightArm": (0.45, 0.75, -0.3), "RightForeArm": (0.9, 0.5, 0.15 + 0.08 * s)},
-    "reach": lambda s: {"Spine": (1.0, 0.0, -0.1), "RightArm": (0.15, 0.1, -1.0), "RightForeArm": (0.12, 0.0, -1.0)},
+    "reach": lambda s: {"Spine": (1.0, 0.0, -0.15), "RightArm": (0.2, 0.1, -1.0), "RightForeArm": (0.2, 0.0, -1.0), "LeftArm": (0.1, -0.2, -1.0), "LeftForeArm": (0.2, -0.1, -1.0)},
     "pin": lambda s: {"RightArm": (0.45, 0.6, 0.35), "RightForeArm": (-0.15, -0.65, 0.75)},
     "gather": lambda s: {"Spine": (0.55, 0.0, 0.8), "RightArm": (0.5, 0.25, -0.8), "RightForeArm": (0.9, -0.1, -0.2 + 0.4 * s),
                          "LeftArm": (0.5, -0.25, -0.8), "LeftForeArm": (0.9, 0.1, -0.2 - 0.4 * s)},
