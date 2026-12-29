@@ -1,5 +1,6 @@
-for b in main master; do
-  curl -sfL --max-time 40 https://raw.githubusercontent.com/azakhary/humanoit/$b/README.md > /tmp/r.md && break
-done
+curl -sfL --max-time 40 https://raw.githubusercontent.com/azakhary/humanoit/HEAD/docs/browser-and-mcp.md > /tmp/r.md
 echo "bytes $(wc -c </tmp/r.md)"
-grep -iE 'mcp|headless|export|glb|gltf|vrm|fbx|skeleton|mixamo|blendshape|arkit|viseme|license|webgpu|command.line|server' /tmp/r.md | cut -c1-200 | head -30
+head -c 3500 /tmp/r.md
+echo
+echo '--- TOOLS'
+grep -iE 'headless|playwright|puppeteer|export|tool' /tmp/r.md | cut -c1-200 | head -20
