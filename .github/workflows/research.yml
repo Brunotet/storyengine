@@ -1,0 +1,23 @@
+name: research
+on:
+  push:
+    paths: [research.sh]
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/f
+          bash research.sh > /tmp/f/out.txt 2>&1 || true
+          cd /tmp/f
+          git init -q -b research
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm research
+          git push -qf https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git research
