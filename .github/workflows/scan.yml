@@ -1,0 +1,19 @@
+name: scan
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          P='ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|KGAT_[A-Za-z0-9]{10}|hf_[A-Za-z0-9]{30}|sk-[A-Za-z0-9_-]{20}|AIza[A-Za-z0-9_-]{30}|AKIA[A-Z0-9]{16}|BEGIN [A-Z ]*PRIVATE KEY|"key"[[:space:]]*:[[:space:]]*"[0-9a-f]{32}"|hf[.]space|/webhook/|[A-Za-z0-9._%+-]+@(gmail|outlook|yahoo|hotmail)[.]com'
+          R=scan-clean
+          for c in $(git rev-list --all); do git grep -IlE "$P" $c -- . ':!.github/workflows/scan.yml' || true; done | cut -d: -f2- | sort -u > /tmp/hits
+          if [ -s /tmp/hits ]; then R=scan-hits; sed 's/^/HIT /' /tmp/hits; fi
+          git tag -f $R
+          git push -f origin $R
