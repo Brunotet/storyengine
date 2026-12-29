@@ -81,7 +81,7 @@ jobs:
               label(sheet, (0, 0), n)
               sheet.save('/tmp/pv/shot/' + n + '.jpg', quality=80)
           EOF
-          cp out/report.json /tmp/pv/
+          cp out/report.json out/story.mp4 /tmp/pv/
           cd /tmp/pv
           git init -q -b previews
           git config user.name github-actions
