@@ -140,7 +140,30 @@ class Actor:
             self.hips_rest_m = (mw @ self.pb["Hips"].bone.head_local).z - self.root.location.z
         if spec.get("tint"):
             self.tint(spec["tint"], float(spec.get("tint_strength", 1.0)))
+        if spec.get("outfit"):
+            self.outfit(spec["outfit"])
         self.visible = True
+
+    def outfit(self, cols):
+        def region(b):
+            if "Foot" in b or "Toe" in b:
+                return "shoes"
+            if "Leg" in b or "Hips" in b:
+                return "bottom"
+            return "skin" if ("Head" in b or "Neck" in b or "Hand" in b) else "top"
+        names = ["skin", "top", "bottom", "shoes"]
+        mats = [P.mat("outfit_%s_%s" % (self.id, n), cols.get(n, "#888888"), rough=0.85) for n in names]
+        for o in self.nodes:
+            if o.type != "MESH" or not o.vertex_groups:
+                continue
+            o.data.materials.clear()
+            for m in mats:
+                o.data.materials.append(m)
+            groups = [region(g.name.split(":")[-1]) for g in o.vertex_groups]
+            vr = [groups[max(v.groups, key=lambda g: g.weight).group] if v.groups else "top" for v in o.data.vertices]
+            for poly in o.data.polygons:
+                r = [vr[i] for i in poly.vertices]
+                poly.material_index = names.index(max(set(r), key=r.count))
 
     def tint(self, color, k):
         lin = P.srgb(color)
@@ -225,6 +248,32 @@ class Actor:
 
 
 # ------------------------------------------------------------------------------------------------ timelines
+GESTURES = {  # bone -> (forward, right, up) direction to aim at; s is a -1..1 oscillator
+    "wave": lambda s: {"RightArm": (0.2, 0.9, 0.35), "RightForeArm": (0.55 * s, 0.1, 1.0)},
+    "offer": lambda s: {"RightArm": (0.45, 0.75, -0.3), "RightForeArm": (0.9, 0.5, 0.15 + 0.08 * s)},
+    "reach": lambda s: {"Spine": (0.8, 0.0, 0.6), "RightArm": (0.6, 0.15, -0.8), "RightForeArm": (0.7, 0.0, -0.7)},
+    "pin": lambda s: {"RightArm": (0.45, 0.6, 0.35), "RightForeArm": (-0.15, -0.65, 0.75)},
+    "gather": lambda s: {"Spine": (0.55, 0.0, 0.8), "RightArm": (0.5, 0.25, -0.8), "RightForeArm": (0.9, -0.1, -0.2 + 0.4 * s),
+                         "LeftArm": (0.5, -0.25, -0.8), "LeftForeArm": (0.9, 0.1, -0.2 - 0.4 * s)},
+}
+
+
+def gesture(actor, name, u, dur, th):
+    w = smooth(u / 0.3) * smooth((dur - u) / 0.3)
+    for bone, (f, r, z) in GESTURES[name](math.sin(u * 9.0)).items():
+        pb = actor.pb.get(bone)
+        if pb is None:
+            continue
+        bpy.context.view_layer.update()
+        mw = actor.arm.matrix_world
+        cur = (mw.to_3x3() @ (pb.tail - pb.head)).normalized()
+        want = (fwd(th) * f + right_of(th) * r + UP * z).normalized()
+        dq = Quaternion().slerp(cur.rotation_difference(want), w)
+        aq = mw.to_quaternion()
+        m = Matrix.Translation(pb.head)
+        pb.matrix = m @ (aq.inverted() @ dq @ aq).to_matrix().to_4x4() @ m.inverted() @ pb.matrix
+
+
 class PathFollower:
     def __init__(self, pts, speed, t0, ground):
         self.pts, self.v, self.t0, self.ground = pts, max(0.05, speed), t0, ground
@@ -275,6 +324,7 @@ class Timeline:
         self._h0spec, self._theta0 = st.get("heading", 0), None
         self.segs = [dict(t=0.0, clip=st.get("clip", "idle"), rate=float(st.get("rate", 1.0)), loop=True)]
         self.moves, self.faces, self.uppers, self.follow = [], [], [], None
+        self.gestures = []
         pos = self.p0
         for ev in sorted([e for e in events if e.get("actor") == actor.id], key=lambda e: e["t"]):
             do, t = ev["do"], float(ev["t"])
@@ -287,7 +337,7 @@ class Timeline:
                 if actor.family == "robot":
                     clip = {"walk": "walking", "run": "running"}.get(clip, clip)
                 ci = world.lib.get(actor.family, clip)
-                rate = max(0.45, min(1.8, pf.v / max(ci.get("speed", 0.0), 0.6))) if ci.get("speed", 0) > 0.2 else 1.0
+                rate = max(0.45, min(1.8, pf.v / max(ci.get("speed", 0.0) * actor.height / 1.75, 0.5))) if ci.get("speed", 0) > 0.2 else 1.0
                 self.segs.append(dict(t=t, clip=clip, rate=rate, loop=True))
                 self.segs.append(dict(t=pf.t1, clip=ev.get("then", "idle" if actor.family == "mixamo" else "standing"), rate=1.0, loop=True))
             elif do == "face":
@@ -297,6 +347,8 @@ class Timeline:
                     self.uppers.append(dict(t=t, clip=ev["clip"], dur=float(ev.get("duration", 2.0)), rate=float(ev.get("rate", 1.0))))
                 else:
                     self.segs.append(dict(t=t, clip=ev["clip"], rate=float(ev.get("rate", 1.0)), loop=bool(ev.get("loop", True))))
+            elif do == "gesture":
+                self.gestures.append((t, ev["name"], float(ev.get("duration", 1.5))))
             elif do == "follow":
                 self.follow = dict(target=ev["target"], lag=float(ev.get("lag", 1.2)), slot=ev.get("slot", [-2.0, 0.0]), t=t)
         self.segs.sort(key=lambda s: s["t"])
@@ -442,36 +494,40 @@ class World:
 
 
 # ------------------------------------------------------------------------------------------------ camera
-FRAMING = {"extreme_wide": (24, 26.0), "wide": (28, 12.0), "medium_wide": (35, 7.0), "medium": (40, 4.2), "close": (50, 2.4), "extreme_close": (65, 1.1)}
+FRAMING = {"extreme_wide": (24, 7.0, 0.6), "wide": (28, 3.2, 0.6), "medium_wide": (35, 1.6, 0.55),
+           "medium": (40, 0.9, 0.7), "close": (50, 0.5, 0.86), "extreme_close": (65, 0.28, 0.9)}
 SIDES = {"front": 0, "three_quarter_left": 35, "three_quarter_right": -35, "left": 90, "right": -90, "back": 180,
          "three_quarter_back_left": 145, "three_quarter_back_right": -145}
 ANGLES = {"eye": 4, "low": -9, "high": 24, "top": 65, "slightly_high": 12}
 
 
 def camera_state(spec, t, dur, world, tls, shot_ctx):
-    """(location, look_at, lens). Semantic camera: framing / side / angle / move / target -- nothing absolute."""
+    """(location, look_at, lens). Distance is solved so the subject fits the frame."""
     frame = spec.get("framing", "medium")
-    lens, base_dist = FRAMING[frame]
-    tg = spec.get("target")
+    lens, vis, frac = FRAMING[frame]
+    lens = spec.get("lens", lens)
+    tg, two = spec.get("target"), None
     if isinstance(tg, list):
-        pts = [(tls[x].pos(t) + Vector((0, 0, 0.55 * world.actors[x].height))) if x in world.actors else world.resolve_point(x) for x in tg]
-        tp = sum(pts, Vector()) / len(pts)
-        th = tls[tg[0]].heading(t) if tg[0] in tls else 0.0
+        pts = [tls[x].pos(t) if x in world.actors else world.resolve_point(x) for x in tg]
         size = max(world.actors[x].height for x in tg if x in world.actors)
-        if len(pts) > 1:
-            base_dist = max(base_dist, (pts[0] - pts[-1]).length * 1.6)
+        tp = sum(pts, Vector()) / len(pts) + Vector((0, 0, 0.55 * size))
+        line = pts[-1] - pts[0]
+        V = max(max(vis, 1.45) * size, (Vector((line.x, line.y, 0)).length * 1.3 + 1.2) * H_PX / W_PX)
+        th = two = math.atan2(line.y, line.x)
     elif tg in world.actors:
-        a = world.actors[tg]
-        tp = tls[tg].pos(t) + Vector((0, 0, spec.get("look_height", 0.55) * a.height))
-        th, size = tls[tg].heading(t), a.height
+        size = world.actors[tg].height
+        tp = tls[tg].pos(t) + Vector((0, 0, spec.get("look_height", frac) * size))
+        th, V = tls[tg].heading(t), vis * size
     elif tg in world.props:
         pr = world.props[tg]
-        tp = pr.root.matrix_world.translation.copy() + Vector((0, 0, pr.height / 2))
-        th, size = math.radians(spec.get("world_heading", 0)), max(pr.height, 0.3)
+        size = max(pr.height, 0.2)
+        tp = pr.root.matrix_world.translation.copy() + Vector((0, 0, 0.6 * size))
+        th, V = math.radians(spec.get("world_heading", 0)), size * max(vis * 3.5, 1.5)
     else:
+        size = 1.8
         tp = world.resolve_point(tg or "hall_center") + Vector((0, 0, 1.2))
-        th, size = math.radians(spec.get("world_heading", 0)), 1.8
-    dist = base_dist * (size / 1.8 if frame in ("close", "extreme_close", "medium") else 1.0) * spec.get("distance_scale", 1.0)
+        th, V = math.radians(spec.get("world_heading", 0)), vis * size
+    dist = V * lens / (36 * H_PX / W_PX) * spec.get("distance_scale", 1.0)
     az = math.radians(SIDES.get(spec.get("side", "three_quarter_left"), 35))
     el = math.radians(ANGLES.get(spec.get("angle", "eye"), 4))
     u = smooth(t / max(dur, 1e-6))
@@ -493,7 +549,7 @@ def camera_state(spec, t, dur, world, tls, shot_ctx):
         el -= math.radians(16) * u
     elif move == "handheld":
         shake = max(shake, 0.12)
-    base = th + az
+    base = th + az if two is None else two - math.pi / 2 + az * 0.5
     loc = tp + Vector((math.cos(base) * math.cos(el), math.sin(base) * math.cos(el), math.sin(el))) * dist
     for ev in shot_ctx.get("shakes", []):
         if ev["t"] <= t <= ev["t"] + ev["duration"]:
@@ -502,7 +558,11 @@ def camera_state(spec, t, dur, world, tls, shot_ctx):
         n = lambda f, ph: math.sin(t * f + ph) + 0.5 * math.sin(t * f * 2.3 + ph * 1.7)
         loc += Vector((n(11, 0.3), n(13, 1.1), n(9, 2.1))) * shake * 0.06
         tp = tp + Vector((n(7, 0.7), n(8, 1.9), n(6, 2.9))) * shake * 0.05
-    loc.z = max(loc.z, world.ground(loc.x, loc.y) + 0.45)
+    loc.z = max(loc.z, world.ground(loc.x, loc.y) + min(0.6, 0.3 + size * 0.2))
+    for _ in range(25):
+        if all(q.z > world.ground(q.x, q.y) + 0.08 for q in (loc.lerp(tp, k / 8) for k in range(7))):
+            break
+        loc.z += 0.2
     return loc, tp, lens
 
 
@@ -537,11 +597,20 @@ class Occluders:
         return True
 
     def clear(self, cam, target, preview):
+        def key(o):
+            if o.name.startswith(('trunk', 'pine', 'column', 'capital')):
+                return (round(o.location.x, 1), round(o.location.y, 1))
+            return o.name
+        hidden = {}
         for o, lo, hi in self.items:
-            hide = bool(self.hit(cam, target, lo, hi, 0.5) or (preview and o.get("ceiling")))
-            if o.hide_render != hide:
-                o.hide_render = hide
-                o.hide_viewport = hide
+            near = math.sqrt(sum(max(lo[k] - cam[k], 0.0, cam[k] - hi[k]) ** 2 for k in range(3)))
+            h = self.hit(cam, target, lo, hi, 0.5) or (near < 2.5 and o.name.startswith(('trunk', 'pine', 'boulder'))) or bool(preview and o.get('ceiling'))
+            hidden[key(o)] = hidden.get(key(o), False) or bool(h)
+        for o, lo, hi in self.items:
+            h = hidden[key(o)]
+            if o.hide_render != h:
+                o.hide_render = h
+                o.hide_viewport = h
 
 
 def setup_render(look_name):
@@ -550,6 +619,7 @@ def setup_render(look_name):
     sc.render.fps = int(FPS)
     look = LOOKS.get(look_name, LOOKS["storybook_dusk"])
     sc.view_settings.view_transform = "Standard"
+    sc.view_settings.exposure = 0.9 if look.get("hall") else 0.0
     if sc.world is None:
         sc.world = bpy.data.worlds.new("W")
     sc.world.use_nodes = True
@@ -566,7 +636,7 @@ def setup_render(look_name):
         sh.light, sh.color_type, sh.use_world_space_lighting, sh.studio_light = "STUDIO", "MATERIAL", True, "outdoor.sl"
         sh.show_shadows, sh.shadow_intensity = True, 0.5
         sh.show_object_outline, sh.object_outline_color = True, (0.06, 0.05, 0.05)
-        sh.background_type = "WORLD"
+        sh.background_type, sh.show_cavity = "WORLD", True
     else:
         sc.render.engine = "CYCLES"
         sc.cycles.samples, sc.cycles.use_denoising = int(opt["--samples"]), True
@@ -671,6 +741,9 @@ def main():
                 actor.root.rotation_euler = (0, 0, th - actor.rest_theta)
                 bpy.context.view_layer.update()
                 root = actor.apply(tl.base_layers(t), tl.upper_layer(t), th)
+                for g0, gname, gdur in tl.gestures:
+                    if g0 <= t <= g0 + gdur:
+                        gesture(actor, gname, t - g0, gdur, th)
                 if root:
                     actor.root.location = p + Vector((0, 0, root[2]))
             for fid, (leader, p0) in flocks.items():
@@ -679,7 +752,7 @@ def main():
                         tl = world.timelines[leader["target"]]
                         tt = max(0.0, t - (float(leader.get("lag", 1.5)) + 0.28 * k))
                         row, col = divmod(k, 3)
-                        slot = (-1.6 - 1.15 * row - 0.2 * (k % 2), (col - 1) * 1.25 + 0.25 * math.sin(k * 2.1))
+                        slot = (-1.8 - 1.7 * row - 0.25 * (k % 2), (col - 1) * 1.35 + 0.15 * math.sin(k * 2.1))
                         th = tl.heading(tt)
                         p = tl.pos(tt) + fwd(th) * slot[0] + right_of(th) * slot[1]
                         th2 = tl.heading(tt + 0.15)
@@ -698,13 +771,15 @@ def main():
                 do, te = ev["do"], float(ev["t"])
                 if do == "attach" and t >= te:
                     pr = world.props[ev["prop"]]
+                    for o in descendants(pr.root):
+                        o.hide_render = o.hide_viewport = False
                     if ev.get("to_prop"):
                         tgt = world.props[ev["to_prop"]]
                         pr.root.parent, pr.root.parent_type = tgt.root, "OBJECT"
                         pr.root.matrix_parent_inverse = Matrix.Identity(4)
                         pr.root.location = Vector(ev.get("offset", [0, 0, 0]))
                         pr.root.rotation_euler = tuple(math.radians(v) for v in ev.get("rotation", [0, 0, 0]))
-                        pr.root.scale = Vector((1, 1, 1))
+                        pr.root.scale = Vector((1, 1, 1)) * float(ev.get("scale", 1.0))
                     else:
                         world.attach(pr, world.actors[ev["actor"]], ev.get("slot", "head"), ev.get("offset", [0, 0, 0]), ev.get("rotation"))
                 elif do == "prop_anim":
@@ -716,10 +791,13 @@ def main():
                         if "_p0" not in ev:
                             bpy.context.view_layer.update()
                             wp = pr.root.matrix_world.translation.copy()
+                            ev["_s0"] = pr.root.matrix_world.to_scale()[0]
                             pr.root.parent = None
                             pr.root.matrix_world = Matrix.Translation(wp)
                             pr.root.scale = Vector((1, 1, 1))
                             ev["_p0"] = wp
+                        pr.root.parent = None
+                        pr.root.scale = Vector((1, 1, 1)) * (ev["_s0"] + (1 - ev["_s0"]) * min(1.0, (t - te) / dd))
                         p0, dt = ev["_p0"], t - te
                         g = world.ground(p0.x, p0.y) + 0.02
                         z = max(g, p0.z - 0.5 * 9.8 * dt * dt)

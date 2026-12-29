@@ -94,7 +94,7 @@ def mesh_prim(kind, **kw):
     return me
 
 
-OCCLUDERS = {"trunk", "pine", "boulder", "wall_l", "wall_r", "wall_back", "wall_front_l", "wall_front_r", "lintel", "ceiling"}
+OCCLUDERS = {"trunk", "pine", "boulder", "wall_l", "wall_r", "wall_back", "wall_front_l", "wall_front_r", "lintel", "ceiling", "column", "capital"}
 
 
 def add(coll, kind, material, name=None, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), parent=None, **kw):
@@ -147,16 +147,39 @@ def gen_mountain(ctx, origin=(0, 0, 0), seed=3, **p):
     _obj("terrain", me, coll, None, parent=root)
     rng = random.Random(seed)
     trail_pts = [(-24, -20), (-14, -12), (-4, -2), (6, 6), (12, 14)]
+    cell = S / N
+
+    def gz(x, y):
+        fx, fy = (x + S / 2) / cell, (y + S / 2) / cell
+        i, j = max(0, min(N - 1, int(fx))), max(0, min(N - 1, int(fy)))
+        u, v = fx - i, fy - j
+        a = j * (N + 1) + i
+        return (verts[a][2] * (1 - u) + verts[a + 1][2] * u) * (1 - v) + (verts[a + N + 1][2] * (1 - u) + verts[a + N + 2][2] * u) * v
     dirt = mat("dirt", "#a88b62", rough=1.0)
+    path = []
     for (a, b) in zip(trail_pts[:-1], trail_pts[1:]):
-        for k in range(10):
-            t = k / 10
-            x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-            add(coll, "cyl", dirt, "trail", loc=(x, y, mountain_height(x, y, p) + 0.02), scale=(1.1, 1.1, 0.04), r=1.0, h=1.0, seg=10, parent=root)
+        path += [(a[0] + (b[0] - a[0]) * k / 40, a[1] + (b[1] - a[1]) * k / 40) for k in range(40)]
+    path.append(trail_pts[-1])
+    tv, tf = [], []
+    for i, (x, y) in enumerate(path):
+        (x0, y0), (x1, y1) = path[max(i - 1, 0)], path[min(i + 1, len(path) - 1)]
+        ln = math.hypot(x1 - x0, y1 - y0) or 1.0
+        nx, ny, wid = -(y1 - y0) / ln, (x1 - x0) / ln, 0.9 + 0.12 * math.sin(i * 0.37)
+        for side in (-1, -0.5, 0, 0.5, 1):
+            px, py = x + nx * wid * side, y + ny * wid * side
+            tv.append((px, py, gz(px, py) + 0.035))
+    for i in range(len(path) - 1):
+        for k in range(4):
+            a = i * 5 + k
+            tf.append((a, a + 5, a + 6, a + 1))
+    tm = bpy.data.meshes.new("trail")
+    tm.from_pydata(tv, [], tf)
+    tm.update()
+    _obj("trail", tm, coll, dirt, parent=root)
     pine_m, trunk_m = mat("pine", "#2f6b3a", rough=0.9), mat("trunk", "#5a3d28", rough=1.0)
     for _ in range(p.get("trees", 70)):
         x, y = rng.uniform(-50, 50), rng.uniform(-50, 55)
-        if min(math.hypot(x - tx, y - ty) for tx, ty in trail_pts) < 5 or mountain_height(x, y, p) > 8:
+        if min(math.hypot(x - tx, y - ty) for tx, ty in path) < 4.5 or mountain_height(x, y, p) > 8:
             continue
         z, s = mountain_height(x, y, p), rng.uniform(0.8, 1.7)
         add(coll, "cyl", trunk_m, "trunk", loc=(x, y, z + 0.5 * s), scale=(0.18 * s, 0.18 * s, s), r=1.0, h=1.0, seg=6, parent=root)
@@ -170,7 +193,7 @@ def gen_mountain(ctx, origin=(0, 0, 0), seed=3, **p):
     anchors = {"trail_start": (-20, -17), "trail_mid": (-9, -7), "trail_high": (0, 2), "flower_spot": (6, 6), "summit_view": (12, 14),
                "meadow": (-12, 6), "cave_mouth": (14, 17)}
     pts = {k: Vector((v[0], v[1], mountain_height(v[0], v[1], p))) for k, v in anchors.items()}
-    return Prop("mountain", root, anchors=pts, objects=[root], height=mountain_height(0, 0, p)), (lambda x, y: mountain_height(x, y, p))
+    return Prop("mountain", root, anchors=pts, objects=[root], height=mountain_height(0, 0, p)), gz
 
 
 # ------------------------------------------------------------------------------------------------ treasure hall
@@ -215,7 +238,7 @@ def gen_treasure_hall(ctx, origin=(300, 0, 0), seed=5, **p):
         add(coll, "cube", chest_m, "chest", loc=(cx, cy, 0.4), scale=(1.6, 0.9, 0.8), size=1.0, parent=root)
         add(coll, "cyl", chest_m, "chest_lid", loc=(cx, cy, 0.95), rot=(0, math.radians(90), 0), scale=(0.35, 0.35, 1.6), r=1.0, h=1.0, seg=12, parent=root)
         add(coll, "cube", gold_m, "chest_gold", loc=(cx, cy, 0.85), scale=(1.4, 0.7, 0.2), size=1.0, parent=root)
-    anchors = {"entrance": (0, -L / 2 + 1.2), "hall_center": (0, 0), "gold_left": (-4.5, 3.2), "gold_right": (4.8, 4.0), "gold_back": (0, 7.6), "exit_door": (0, -L / 2 + 0.4)}
+    anchors = {"entrance": (0, -L / 2 + 1.2), "hall_center": (0, 0), "gold_left": (-4.5, 3.2), "gold_right": (4.8, 4.0), "gold_back": (0, 7.6), "exit_door": (0, -L / 2 + 0.4), "gold_center": (0, 5.0)}
     pts = {k: Vector((origin[0] + v[0], origin[1] + v[1], origin[2])) for k, v in anchors.items()}
     return Prop("treasure_hall", root, anchors=pts, objects=[root], height=Hh), (lambda x, y: origin[2])
 
@@ -233,8 +256,8 @@ def gen_flower(ctx, color="#2d6cff", height=0.35, petals=6, **p):
     head.parent = root
     for k in range(petals):
         a = k * 2 * math.pi / petals
-        add(coll, "ico", pm, "petal", loc=(math.cos(a) * 0.045, math.sin(a) * 0.045, 0), rot=(0, 0.35, a), scale=(0.05, 0.022, 0.012), r=1.0, sub=1, parent=head)
-    add(coll, "ico", mat("pistil", "#ffd84a", rough=0.6), "pistil", loc=(0, 0, 0.01), r=0.018, sub=1, parent=head)
+        add(coll, "ico", pm, "petal", loc=(math.cos(a) * 0.075, math.sin(a) * 0.075, 0), rot=(0, -0.35, a), scale=(0.085, 0.045, 0.016), r=1.0, sub=1, parent=head)
+    add(coll, "ico", mat("pistil", "#ffd84a", rough=0.6), "pistil", loc=(0, 0, 0.015), r=0.032, sub=1, parent=head)
 
     def update(t, state):
         head.rotation_euler = (math.sin(t * 1.7) * 0.06, math.cos(t * 1.3) * 0.06, 0)
@@ -249,6 +272,13 @@ def gen_hat(ctx, color="#7a5230", **p):
     add(coll, "cyl", m, "crown", loc=(0, 0, 0.07), r=0.105, r2=0.085, h=0.14, seg=18, parent=root)
     add(coll, "cyl", mat("hatband", "#2b1d12"), "band", loc=(0, 0, 0.03), r=0.107, h=0.03, seg=18, parent=root)
     return Prop("hat", root, height=0.16)
+
+
+def gen_cap(ctx, color="#c0392b", **p):
+    coll = ctx.collection("props")
+    root = empty(coll, "cap")
+    add(coll, "cone", mat("cap_" + color, color, rough=0.9), "capcone", loc=(0, 0, 0.12), r=0.11, h=0.3, seg=16, parent=root)
+    return Prop("cap", root, height=0.3)
 
 
 def gen_door(ctx, width=2.4, height=3.6, color="#5b3a1e", **p):
@@ -305,4 +335,4 @@ def gen_generic(ctx, label="object", color="#c0c0c0", size=0.5, **p):
     return Prop("generic:" + label, root, height=size)
 
 
-GENERATORS = {"mountain": gen_mountain, "treasure_hall": gen_treasure_hall, "flower": gen_flower, "hat": gen_hat, "door": gen_door, "sheep": gen_sheep}
+GENERATORS = {"mountain": gen_mountain, "treasure_hall": gen_treasure_hall, "flower": gen_flower, "hat": gen_hat, "door": gen_door, "sheep": gen_sheep, "cap": gen_cap}
