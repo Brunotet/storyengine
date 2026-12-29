@@ -249,9 +249,10 @@ class Actor:
 
 # ------------------------------------------------------------------------------------------------ timelines
 GESTURES = {  # bone -> (forward, right, up) direction to aim at; s is a -1..1 oscillator
-    "wave": lambda s: {"RightArm": (0.2, 0.9, 0.35), "RightForeArm": (0.55 * s, 0.1, 1.0)},
+    "wave": lambda s: {"RightArm": (0.45, 0.6, 0.65), "RightForeArm": (0.2 + 0.55 * s, 0.1, 1.0)},
+    "wave_left": lambda s: {"LeftArm": (0.45, -0.6, 0.65), "LeftForeArm": (0.2 + 0.55 * s, -0.1, 1.0)},
     "offer": lambda s: {"RightArm": (0.45, 0.75, -0.3), "RightForeArm": (0.9, 0.5, 0.15 + 0.08 * s)},
-    "reach": lambda s: {"Spine": (0.8, 0.0, 0.6), "RightArm": (0.6, 0.15, -0.8), "RightForeArm": (0.7, 0.0, -0.7)},
+    "reach": lambda s: {"Spine": (1.0, 0.0, -0.1), "RightArm": (0.15, 0.1, -1.0), "RightForeArm": (0.12, 0.0, -1.0)},
     "pin": lambda s: {"RightArm": (0.45, 0.6, 0.35), "RightForeArm": (-0.15, -0.65, 0.75)},
     "gather": lambda s: {"Spine": (0.55, 0.0, 0.8), "RightArm": (0.5, 0.25, -0.8), "RightForeArm": (0.9, -0.1, -0.2 + 0.4 * s),
                          "LeftArm": (0.5, -0.25, -0.8), "LeftForeArm": (0.9, 0.1, -0.2 - 0.4 * s)},
@@ -512,7 +513,7 @@ def camera_state(spec, t, dur, world, tls, shot_ctx):
         size = max(world.actors[x].height for x in tg if x in world.actors)
         tp = sum(pts, Vector()) / len(pts) + Vector((0, 0, 0.55 * size))
         line = pts[-1] - pts[0]
-        V = max(max(vis, 1.45) * size, (Vector((line.x, line.y, 0)).length * 1.3 + 1.2) * H_PX / W_PX)
+        V = max(max(vis, 1.75) * size, (Vector((line.x, line.y, 0)).length * 1.3 + 1.2) * H_PX / W_PX)
         th = two = math.atan2(line.y, line.x)
     elif tg in world.actors:
         size = world.actors[tg].height
@@ -619,7 +620,7 @@ def setup_render(look_name):
     sc.render.fps = int(FPS)
     look = LOOKS.get(look_name, LOOKS["storybook_dusk"])
     sc.view_settings.view_transform = "Standard"
-    sc.view_settings.exposure = 0.9 if look.get("hall") else 0.0
+    sc.view_settings.exposure = 0.9 if look.get("hall") else 0.35
     if sc.world is None:
         sc.world = bpy.data.worlds.new("W")
     sc.world.use_nodes = True

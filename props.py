@@ -147,14 +147,18 @@ def gen_mountain(ctx, origin=(0, 0, 0), seed=3, **p):
     _obj("terrain", me, coll, None, parent=root)
     rng = random.Random(seed)
     trail_pts = [(-24, -20), (-14, -12), (-4, -2), (6, 6), (12, 14)]
-    cell = S / N
+    import bmesh
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    tree = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [list(f.vertices) for f in me.polygons])
 
     def gz(x, y):
-        fx, fy = (x + S / 2) / cell, (y + S / 2) / cell
-        i, j = max(0, min(N - 1, int(fx))), max(0, min(N - 1, int(fy)))
-        u, v = fx - i, fy - j
-        a = j * (N + 1) + i
-        return (verts[a][2] * (1 - u) + verts[a + 1][2] * u) * (1 - v) + (verts[a + N + 1][2] * (1 - u) + verts[a + N + 2][2] * u) * v
+        hit = tree.ray_cast(Vector((x, y, 200.0)), Vector((0.0, 0.0, -1.0)))[0]
+        return hit.z if hit else mountain_height(x, y, p)
     dirt = mat("dirt", "#a88b62", rough=1.0)
     path = []
     for (a, b) in zip(trail_pts[:-1], trail_pts[1:]):
