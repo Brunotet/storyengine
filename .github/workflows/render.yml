@@ -11,6 +11,8 @@ on:
         default: 640x360
       shots:
         default: all
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -41,29 +43,49 @@ jobs:
             echo "file '$s.mp4'" >> out/list.txt
           done
           ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/story.mp4
-      - name: Contact sheets and report
-        run: |
-          python - <<'EOF'
-          import os, glob
-          from PIL import Image, ImageDraw
-          os.makedirs('out/sheets', exist_ok=True)
-          for d in sorted(glob.glob('out/*/')):
-              f = sorted(glob.glob(d + 'f_*.png'))
-              if not f:
-                  continue
-              n = os.path.basename(d.rstrip('/'))
-              sheet = Image.new('RGB', (960, 360))
-              for i in range(6):
-                  im = Image.open(f[round(i * (len(f) - 1) / 5)]).convert('RGB').resize((320, 180))
-                  sheet.paste(im, (i % 3 * 320, i // 3 * 180))
-              ImageDraw.Draw(sheet).text((6, 4), n + ' ' + str(len(f)) + 'f', fill=(255, 255, 0))
-              sheet.save('out/sheets/' + n + '.jpg', quality=75)
-          EOF
-          head -c 3000 out/report.json
       - uses: actions/upload-artifact@v4
         with:
           name: story-video
           path: |
             out/story.mp4
             out/report.json
-            out/sheets
+      - name: Preview sheets
+        run: |
+          python - <<'EOF'
+          import os, glob
+          from PIL import Image, ImageDraw
+          os.makedirs('/tmp/pv/shot', exist_ok=True)
+          shots = []
+          for d in sorted(glob.glob('out/*/')):
+              f = sorted(glob.glob(d + 'f_*.png'))
+              if f:
+                  shots.append((os.path.basename(d.rstrip('/')), f))
+          def frame(f, k, n, w, h):
+              return Image.open(f[round(k * (len(f) - 1) / (n - 1))]).convert('RGB').resize((w, h))
+          def label(img, xy, text):
+              dr = ImageDraw.Draw(img)
+              dr.rectangle((xy[0], xy[1], xy[0] + 8 + 6 * len(text), xy[1] + 14), fill=(0, 0, 0))
+              dr.text((xy[0] + 4, xy[1] + 2), text, fill=(255, 255, 0))
+          for g in range(0, len(shots), 3):
+              part = shots[g:g + 3]
+              sheet = Image.new('RGB', (1440, 270 * len(part)), (255, 0, 255))
+              for r, (n, f) in enumerate(part):
+                  for k in range(3):
+                      sheet.paste(frame(f, k, 3, 478, 268), (k * 480, r * 270))
+                  label(sheet, (0, r * 270), n + ' ' + str(len(f)) + 'f')
+              sheet.save('/tmp/pv/grid%d.jpg' % (g // 3 + 1), quality=80)
+          for n, f in shots:
+              sheet = Image.new('RGB', (1280, 1080), (255, 0, 255))
+              for k in range(6):
+                  sheet.paste(frame(f, k, 6, 638, 358), (k % 2 * 640, k // 2 * 360))
+              label(sheet, (0, 0), n)
+              sheet.save('/tmp/pv/shot/' + n + '.jpg', quality=80)
+          EOF
+          cp out/report.json /tmp/pv/
+          cd /tmp/pv
+          git init -q -b previews
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "run ${{ github.run_number }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git previews
