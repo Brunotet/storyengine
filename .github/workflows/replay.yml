@@ -1,0 +1,52 @@
+name: replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6
+      - run: pip install -r requirements.txt pillow
+      - name: Fetch models and bake clips
+        run: |
+          mkdir -p models
+          B=https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf
+          for f in Xbot Soldier Michelle; do curl -L --fail -o models/$f.glb $B/$f.glb; done
+          curl -L --fail -o models/RobotExpressive.glb $B/RobotExpressive/RobotExpressive.glb
+          python build_library.py -- --models models --out library
+      - name: Re-direct the last model output and render
+        run: |
+          B=https://raw.githubusercontent.com/${{ github.repository }}/previews
+          curl -sfL $B/story_gen.json -o prev_story.json
+          curl -sfL $B/brain_log.txt -o prev_log.txt
+          python brain.py --replay
+      - name: Assemble video
+        if: always()
+        run: |
+          for d in out/s*/; do
+            s=$(basename $d)
+            ffmpeg -y -loglevel error -framerate 12 -i out/$s/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 out/$s.mp4 && echo "file '$s.mp4'" >> out/list.txt
+          done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/story.mp4
+      - name: Publish previews
+        if: success()
+        run: |
+          mkdir -p /tmp/pv
+          python sheets.py
+          for f in brain_log.txt story_gen.json out/report.json out/story.mp4; do cp $f /tmp/pv/ || true; done
+          cd /tmp/pv
+          git init -q -b previews
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "replay ${{ github.run_number }}"
+          git push -qf https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git previews
