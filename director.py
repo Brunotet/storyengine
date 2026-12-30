@@ -819,6 +819,18 @@ def main():
             occ.clear(loc, look_at, opt["--engine"] == "preview")
             bpy.context.view_layer.update()
             sc.render.filepath = os.path.join(d, f"f_{f:04d}.png")
+            if f % 4 == 0:
+                from bpy_extras.object_utils import world_to_camera_view
+                bpy.context.view_layer.update()
+                rec = report.setdefault("checks", {}).setdefault(shot["id"], {})
+                for aid in world.timelines:
+                    if aid not in world.actors:
+                        continue
+                    a = world.actors[aid]
+                    v = world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, a.root.matrix_world.translation + Vector((0, 0, 0.6 * a.height)))
+                    c = rec.setdefault(aid, [0, 0])
+                    c[0] += 0 if (0 < v.x < 1 and 0 < v.y < 1 and v.z > 0) else 1
+                    c[1] += 1
             bpy.ops.render.render(write_still=True)
         report["shots"][shot["id"]] = {"frames": n, "seconds_to_render": round(time.time() - t_start, 1)}
         print(f"shot {shot['id']}: {n} frames in {time.time() - t_start:.0f}s", flush=True)
