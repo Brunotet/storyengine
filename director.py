@@ -807,7 +807,7 @@ def main():
                 elif do == "appear" and ev.get("actor") in world.actors:
                     a = world.actors[ev["actor"]]
                     u = (t - te) / float(ev.get("duration", 0.6))
-                    a.root.scale = Vector((1, 1, 1)) * a.scale * (0.001 if u < 0 else (1 + 0.12 * math.sin(min(u, 1) * math.pi)) * smooth(u))
+                    a.root.scale = Vector((1, 1, 1)) * a.scale * max(0.001, (1 + 0.12 * math.sin(max(0.0, min(u, 1)) * math.pi)) * smooth(max(u, 0.0)))
             for pid, pr in world.props.items():
                 if pr.update and pid not in slam:
                     pr.update(t, {})
