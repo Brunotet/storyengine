@@ -1,0 +1,65 @@
+name: brain
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        default: story.txt
+      model_url:
+        default: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf
+permissions:
+  contents: write
+jobs:
+  brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6
+      - run: pip install -r requirements.txt pillow
+      - name: Fetch models and bake clips
+        run: |
+          mkdir -p models
+          B=https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf
+          for f in Xbot Soldier Michelle; do curl -L --fail -o models/$f.glb $B/$f.glb; done
+          curl -L --fail -o models/RobotExpressive.glb $B/RobotExpressive/RobotExpressive.glb
+          python build_library.py -- --models models --out library
+      - name: Get the language model
+        run: |
+          U=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8" | jq -r '[.[].assets[] | select(.name|test("^llama-.*-bin-ubuntu-x64[.]tar[.]gz$"))][0].browser_download_url')
+          mkdir -p llama && curl -sL --fail "$U" | tar xz -C llama
+          curl -L --fail --retry 3 -sS -o /tmp/model.gguf "${{ inputs.model_url }}"
+      - name: Think, render, check, fix
+        run: |
+          BIN=$(find llama -name llama-server -type f | head -1)
+          LD_LIBRARY_PATH=$(dirname $BIN) nohup $BIN -m /tmp/model.gguf -c 8192 -t 4 --port 8080 > server.log 2>&1 &
+          for i in $(seq 90); do curl -sf localhost:8080/health >/dev/null && break; sleep 5; done
+          curl -sf localhost:8080/health || { tail -30 server.log | tee brain_log.txt; exit 1; }
+          git init -q -b brainlog /tmp/bl
+          ( while sleep 120; do cp brain_log.txt /tmp/bl/ && cd /tmp/bl && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm log && git push -qf https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git brainlog || true; cd $GITHUB_WORKSPACE; done ) &
+          python brain.py "${{ inputs.story }}"
+      - name: Assemble video
+        if: always()
+        run: |
+          for d in out/s*/; do
+            s=$(basename $d)
+            ffmpeg -y -loglevel error -framerate 12 -i out/$s/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 out/$s.mp4 && echo "file '$s.mp4'" >> out/list.txt
+          done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/story.mp4
+      - name: Publish previews
+        if: always()
+        run: |
+          mkdir -p /tmp/pv
+          python sheets.py || true
+          for f in brain_log.txt story_gen.json out/report.json out/story.mp4; do cp $f /tmp/pv/ || true; done
+          cd /tmp/pv
+          git init -q -b previews
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "brain ${{ github.run_number }}"
+          git push -qf https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git previews
