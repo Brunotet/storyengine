@@ -1,0 +1,6 @@
+RENDERED s01
+s02 thief is outside the picture 16 of 16
+RENDERED s02
+s03 woman is outside the picture 10 of 10
+RENDERED s03
+DONE 3 of 3 shots
