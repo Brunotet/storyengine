@@ -1,0 +1,75 @@
+name: film
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        default: story2.txt
+      mode:
+        default: full
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode }}
+      STORY: ${{ inputs.story }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6
+      - run: pip install -q -r requirements.txt pillow
+      - name: Voice
+        run: |
+          python -m venv /tmp/tts && /tmp/tts/bin/pip install -q kokoro-onnx soundfile
+          R=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -sfL -o kokoro.onnx $R/kokoro-v1.0.onnx
+          curl -sfL -o voices.bin $R/voices-v1.0.bin
+      - name: Fetch rigs and bake clips
+        run: |
+          mkdir -p models
+          B=https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf
+          for f in Xbot Soldier Michelle; do curl -L --fail -s -o models/$f.glb $B/$f.glb; done
+          curl -L --fail -s -o models/RobotExpressive.glb $B/RobotExpressive/RobotExpressive.glb
+          python build_library.py -- --models models --out library
+      - name: Get the language model
+        if: inputs.mode == 'full'
+        run: |
+          U=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8" | jq -r '[.[].assets[] | select(.name|test("^llama-.*-bin-ubuntu-x64[.]tar[.]gz$"))][0].browser_download_url')
+          mkdir -p llama && curl -sL --fail "$U" | tar xz -C llama
+          curl -L --fail --retry 3 -sS -o /tmp/model.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf
+      - name: Make the film
+        run: |
+          export TTS_PY=/tmp/tts/bin/python
+          if [ "$MODE" = "full" ]; then
+            BIN=$(find llama -name llama-server -type f | head -1)
+            LD_LIBRARY_PATH=$(dirname $BIN) nohup $BIN -m /tmp/model.gguf -c 8192 -t 4 --port 8080 > server.log 2>&1 &
+            for i in $(seq 90); do curl -sf localhost:8080/health >/dev/null && break; sleep 5; done
+            curl -sf localhost:8080/health || { tail -30 server.log | tee film_log.txt; exit 1; }
+            git init -q -b brainlog /tmp/bl
+            ( while sleep 120; do cp film_log.txt /tmp/bl/brain_log.txt && cd /tmp/bl && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm log && git push -qf https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git brainlog || true; cd $GITHUB_WORKSPACE; done ) &
+            python film.py "$STORY"
+          elif [ "$MODE" = "test" ]; then
+            python film.py --replay test_raw.json
+          else
+            curl -sfL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/previews/llm_raw.json -o prev_raw.json
+            python film.py --replay prev_raw.json
+          fi
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p /tmp/pv
+          python sheets.py || true
+          for f in film_log.txt llm_raw.json story_gen.json out/report.json out/story.mp4; do cp $f /tmp/pv/ || true; done
+          BR=previews; if [ "$MODE" = "test" ]; then BR=testrun; fi
+          cd /tmp/pv
+          git init -q -b $BR
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "film ${{ github.run_number }}"
+          git push -qf https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git $BR
