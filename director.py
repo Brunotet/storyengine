@@ -16,7 +16,9 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import characters as C  # noqa: E402
 import props as P  # noqa: E402
+import sets as S  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 opt = {"--story": "story.json", "--lib": "library", "--models": "models", "--out": "out", "--engine": "preview", "--size": "640x360",
@@ -142,6 +144,8 @@ class Actor:
             self.tint(spec["tint"], float(spec.get("tint_strength", 1.0)))
         if spec.get("outfit"):
             self.outfit(spec["outfit"])
+        if spec.get("look"):
+            C.dress(self, spec["look"])
         self.visible = True
 
     def outfit(self, cols):
@@ -253,6 +257,13 @@ GESTURES = {  # bone -> (forward, right, up) direction to aim at; s is a -1..1 o
     "wave_left": lambda s: {"LeftArm": (0.45, -0.6, 0.65), "LeftForeArm": (0.2 + 0.55 * s, -0.1, 1.0)},
     "offer": lambda s: {"RightArm": (0.45, 0.75, -0.3), "RightForeArm": (0.9, 0.5, 0.15 + 0.08 * s)},
     "reach": lambda s: {"Spine": (1.0, 0.0, -0.15), "RightArm": (0.2, 0.1, -1.0), "RightForeArm": (0.2, 0.0, -1.0), "LeftArm": (0.1, -0.2, -1.0), "LeftForeArm": (0.2, -0.1, -1.0)},
+    "point": lambda s: {"RightArm": (1.0, 0.15, 0.1), "RightForeArm": (1.0, 0.0, 0.15)},
+    "give": lambda s: {"RightArm": (0.8, 0.2, -0.35), "RightForeArm": (1.0, 0.0, 0.05)},
+    "kick": lambda s: {"RightUpLeg": (0.9, 0.0, -0.45), "RightLeg": (1.0, 0.0, -0.15), "LeftArm": (0.2, -0.7, -0.4), "RightArm": (-0.3, 0.7, -0.4)},
+    "smear": lambda s: {"Spine": (0.75, 0.0, 0.65), "RightArm": (0.65, 0.3 * s, -0.75), "RightForeArm": (0.75, 0.5 * s, -0.6)},
+    "carry": lambda s: {"LeftArm": (0.55, -0.3, -0.75), "LeftForeArm": (1.0, 0.1, 0.1), "RightArm": (0.55, 0.3, -0.75), "RightForeArm": (1.0, -0.1, 0.1)},
+    "flail": lambda s: {"LeftArm": (0.2, -0.6, 0.75), "RightArm": (0.2, 0.6, 0.75), "LeftForeArm": (0.3, -0.5 * s, 1.0), "RightForeArm": (0.3, 0.5 * s, 1.0),
+                        "LeftUpLeg": (0.7, -0.1, -0.7), "RightUpLeg": (0.4, 0.1, -0.9)},
     "pin": lambda s: {"RightArm": (0.45, 0.6, 0.35), "RightForeArm": (-0.15, -0.65, 0.75)},
     "gather": lambda s: {"Spine": (0.55, 0.0, 0.8), "RightArm": (0.5, 0.25, -0.8), "RightForeArm": (0.9, -0.1, -0.2 + 0.4 * s),
                          "LeftArm": (0.5, -0.25, -0.8), "LeftForeArm": (0.9, 0.1, -0.2 - 0.4 * s)},
@@ -435,8 +446,12 @@ class World:
         self.ctx = P.Ctx(self.scene, seed=story.get("seed", 7))
         self.settings, self.anchors, self.grounds = {}, {}, {}
         for name in {sh["setting"] for sh in story["shots"]}:
-            spec = SETTINGS[name]
-            prop, ground = P.GENERATORS[spec["gen"]](self.ctx, origin=spec["origin"])
+            places = story.get("places", {})
+            if name in places:
+                prop, ground = S.build(self.ctx, name, places[name], (600.0 + 120.0 * sorted(places).index(name), 0.0, 0.0))
+            else:
+                spec = SETTINGS[name]
+                prop, ground = P.GENERATORS[spec["gen"]](self.ctx, origin=spec["origin"])
             self.settings[name], self.grounds[name] = prop, ground
             self.anchors.update(prop.anchors)
         self.actors, self.props, self.sheep = {}, {}, {}
@@ -514,6 +529,7 @@ def camera_state(spec, t, dur, world, tls, shot_ctx):
         tp = sum(pts, Vector()) / len(pts) + Vector((0, 0, 0.55 * size))
         line = pts[-1] - pts[0]
         V = max(max(vis, 1.75) * size, (Vector((line.x, line.y, 0)).length * 1.3 + 1.2) * H_PX / W_PX)
+        V = max(V, max(q.z for q in pts) - min(q.z for q in pts) + 1.8 * size)
         th = two = math.atan2(line.y, line.x)
     elif tg in world.actors:
         size = world.actors[tg].height
@@ -551,6 +567,8 @@ def camera_state(spec, t, dur, world, tls, shot_ctx):
     elif move == "handheld":
         shake = max(shake, 0.12)
     base = th + az if two is None else two - math.pi / 2 + az * 0.5
+    if "azimuth" in spec:
+        base = math.radians(spec["azimuth"])
     loc = tp + Vector((math.cos(base) * math.cos(el), math.sin(base) * math.cos(el), math.sin(el))) * dist
     for ev in shot_ctx.get("shakes", []):
         if ev["t"] <= t <= ev["t"] + ev["duration"]:
@@ -690,10 +708,17 @@ def main():
         for name, prop in world.settings.items():
             prop.root.hide_render = name != setting
             for c in bpy.data.collections:
-                if c.name == "env_" + ("mountain" if name == "mountain" else "hall"):
+                if c.name == "env_" + {"mountain": "mountain", "treasure_hall": "hall"}.get(name, name):
                     c.hide_render = name != setting
         world.ground = world.grounds[setting]
         setup_render(shot.get("look", "storybook_dusk"))
+        place = story.get("places", {}).get(setting)
+        if place:
+            lin = P.srgb(place.get("sky", "#bcd8f2"))
+            sc.world.color = lin
+            bg = sc.world.node_tree.nodes.get("Background")
+            if bg:
+                bg.inputs["Color"].default_value = (*lin, 1.0)
         world.timelines = {}
         staged = {s["actor"]: s for s in shot.get("staging", []) if "actor" in s}
         for a in world.actors.values():
@@ -747,6 +772,9 @@ def main():
                         gesture(actor, gname, t - g0, gdur, th)
                 if root:
                     actor.root.location = p + Vector((0, 0, root[2]))
+                C.perform(actor, t, events, p, th, world.ground)
+            if place:
+                world.settings[setting].frame(t, events)
             for fid, (leader, p0) in flocks.items():
                 for k, sh in enumerate(world.sheep[fid]):
                     if leader and leader["target"] in world.timelines:
