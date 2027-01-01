@@ -8,3 +8,5 @@ llm 216s out=155
 SHOT 3 {"camera": {"framing": "medium", "target": "dschahan", "side": "left", "angle": "eye", "move": "static"}, "staging": [{"id": "dschahan", "at": "center", "face": "straw_doll", "mood": "angry", "holds": "none"}], "events": [], "line": {"who": "none", "text": "none"}}
 llm 238s out=204
 SHOT 4 {"camera": {"framing": "medium", "target": "dschahan_disguise", "side": "right", "angle": "eye", "move": "static"}, "staging": [{"id": "dschahan_disguise", "at": "front", "face": "straw_doll", "mood": "sly", "holds": "none"}], "events": [{"t": 0, "who": "dschahan_disguise", "do": "walk", "to": "door"}], "line": {"who": "none", "text": ""}}
+llm 279s out=276
+SHOT 5 {"camera": {"framing": "medium", "target": "dschahan_disguise", "side": "right", "angle": "eye", "move": "static"}, "staging": [{"id": "dschahan_disguise", "at": "center", "face": "straw_doll", "mood": "sly", "holds": "none"}, {"id": "straw_doll", "at": "far", "face": "dschahan_disguise", "mood": "scared", "holds": "none"}], "events": [{"t": 0.1, "who": "straw_doll", "do": "give", "to": "dschahan_disguise"}], "line": {"who": "straw_doll", "text": "You may stay as our maid."}}
