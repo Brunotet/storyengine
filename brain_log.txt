@@ -43,3 +43,10 @@ audio s12: narration 3.8s peak 0.51, character line: False
 audio s13: narration 6.0s peak 0.54, character line: True
 audio s14: narration 6.4s peak 0.44, character line: False
 RENDERED s01
+RENDERED s02
+s03 dschahan is outside the picture 11 of 11
+RENDERED s03
+RENDERED s04
+RENDERED s05
+RENDERED s06
+RENDERED s07
