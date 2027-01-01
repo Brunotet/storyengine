@@ -1,0 +1,1819 @@
+{
+ "title": "generated",
+ "seed": 11,
+ "places": {
+  "street_b": {
+   "id": "street_b",
+   "type": "open",
+   "ground": "#8d99ae",
+   "sky": "#e0e0e0",
+   "features": [
+    "tree",
+    "fire"
+   ]
+  },
+  "lord_house": {
+   "id": "lord_house",
+   "type": "house",
+   "ground": "#8d99ae",
+   "sky": "#e0e0e0",
+   "features": [
+    "tree",
+    "fire"
+   ]
+  },
+  "robber_house": {
+   "id": "robber_house",
+   "type": "house",
+   "ground": "#8d99ae",
+   "sky": "#e0e0e0",
+   "features": [
+    "tree",
+    "fire"
+   ]
+  },
+  "robber_house_room": {
+   "id": "robber_house_room",
+   "type": "room",
+   "ground": "#8d99ae",
+   "sky": "#e0e0e0",
+   "features": [
+    "tree",
+    "fire"
+   ]
+  }
+ },
+ "assets": [
+  {
+   "id": "dschahan",
+   "kind": "character",
+   "model": "xbot",
+   "height_m": 1.75,
+   "look": {
+    "id": "dschahan",
+    "gender": "male",
+    "age": "adult",
+    "build": "slim",
+    "height_m": 1.75,
+    "skin": "#d2a679",
+    "hair": "short",
+    "hair_color": "#2f1b12",
+    "outfit": "tunic",
+    "top": "#5e4b3b",
+    "bottom": "#3a2e25",
+    "shoes": "#2b2b2b",
+    "headwear": "none",
+    "headwear_color": "#000000",
+    "beard": "short"
+   }
+  },
+  {
+   "id": "lord",
+   "kind": "character",
+   "model": "xbot",
+   "height_m": 1.85,
+   "look": {
+    "id": "lord",
+    "gender": "male",
+    "age": "adult",
+    "build": "heavy",
+    "height_m": 1.85,
+    "skin": "#e0bfa0",
+    "hair": "bun",
+    "hair_color": "#5c4033",
+    "outfit": "robe",
+    "top": "#8b0000",
+    "bottom": "#8b0000",
+    "shoes": "#1a1a1a",
+    "headwear": "hat",
+    "headwear_color": "#000000",
+    "beard": "long"
+   }
+  },
+  {
+   "id": "robber_robber_rob",
+   "kind": "character",
+   "model": "xbot",
+   "height_m": 1.7,
+   "look": {
+    "id": "robber_robber_rob",
+    "gender": "male",
+    "age": "adult",
+    "build": "average",
+    "height_m": 1.7,
+    "skin": "#c9a27a",
+    "hair": "short",
+    "hair_color": "#1a1a1a",
+    "outfit": "tunic",
+    "top": "#4a4a4a",
+    "bottom": "#333333",
+    "shoes": "#222222",
+    "headwear": "none",
+    "headwear_color": "#000000",
+    "beard": "none"
+   }
+  },
+  {
+   "id": "robber_robber_rob_b",
+   "kind": "character",
+   "model": "xbot",
+   "height_m": 1.75,
+   "look": {
+    "id": "robber_robber_rob_b",
+    "gender": "male",
+    "age": "adult",
+    "build": "average",
+    "height_m": 1.75,
+    "skin": "#d2a679",
+    "hair": "short",
+    "hair_color": "#2f1b12",
+    "outfit": "tunic",
+    "top": "#5e4b3b",
+    "bottom": "#3a2e25",
+    "shoes": "#2b2b2b",
+    "headwear": "none",
+    "headwear_color": "#000000",
+    "beard": "none"
+   }
+  },
+  {
+   "id": "dschahan_disguise",
+   "kind": "character",
+   "model": "xbot",
+   "height_m": 1.75,
+   "look": {
+    "id": "dschahan_disguise",
+    "gender": "female",
+    "age": "adult",
+    "build": "slim",
+    "height_m": 1.75,
+    "skin": "#d2a679",
+    "hair": "long",
+    "hair_color": "#2f1b12",
+    "outfit": "dress",
+    "top": "#a0522d",
+    "bottom": "#a0522d",
+    "shoes": "#2b2b2b",
+    "headwear": "scarf",
+    "headwear_color": "#8b4513",
+    "beard": "none"
+   }
+  },
+  {
+   "id": "straw_doll",
+   "kind": "character",
+   "model": "xbot",
+   "height_m": 1.75,
+   "look": {
+    "id": "straw_doll",
+    "gender": "male",
+    "age": "adult",
+    "build": "slim",
+    "height_m": 1.75,
+    "skin": "#d4af37",
+    "hair": "short",
+    "hair_color": "#2f1b12",
+    "outfit": "tunic",
+    "top": "#5e4b3b",
+    "bottom": "#3a2e25",
+    "shoes": "#2b2b2b",
+    "headwear": "none",
+    "headwear_color": "#000000",
+    "beard": "short"
+   }
+  },
+  {
+   "id": "chicken",
+   "kind": "prop",
+   "gen": "parts",
+   "params": {
+    "parts": [
+     {
+      "shape": "sphere",
+      "color": "#ffffff",
+      "pos": [
+       0,
+       0.15,
+       0
+      ],
+      "size": [
+       0.15,
+       0.15,
+       0.15
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "shape": "sphere",
+      "color": "#ffffff",
+      "pos": [
+       0,
+       0.3,
+       0
+      ],
+      "size": [
+       0.1,
+       0.1,
+       0.1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "shape": "cone",
+      "color": "#ff4500",
+      "pos": [
+       0.1,
+       0.3,
+       0
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "soap",
+   "kind": "prop",
+   "gen": "parts",
+   "params": {
+    "parts": [
+     {
+      "shape": "box",
+      "color": "#ffffff",
+      "pos": [
+       0,
+       0.05,
+       0
+      ],
+      "size": [
+       0.1,
+       0.05,
+       0.1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure",
+   "kind": "prop",
+   "gen": "parts",
+   "params": {
+    "parts": [
+     {
+      "shape": "sphere",
+      "color": "#ffd700",
+      "pos": [
+       0,
+       0.05,
+       0
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bag",
+   "kind": "prop",
+   "gen": "parts",
+   "params": {
+    "parts": [
+     {
+      "shape": "box",
+      "color": "#8b4513",
+      "pos": [
+       0,
+       0.2,
+       0
+      ],
+      "size": [
+       0.3,
+       0.3,
+       0.2
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "setting": "street_b",
+   "look": "bright_noon",
+   "duration": 8.666666666666666,
+   "camera": {
+    "framing": "medium_wide",
+    "target": "dschahan",
+    "side": "right",
+    "angle": "eye",
+    "move": "push_in_slow",
+    "azimuth": -35
+   },
+   "staging": [
+    {
+     "actor": "dschahan",
+     "at": "street_b_center",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "chicken",
+     "actor": "dschahan",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "dschahan",
+     "do": "move",
+     "path": [
+      [
+       -0.0,
+       0.0,
+       "street_b_far"
+      ]
+     ],
+     "speed": 1.2,
+     "t": 0.75
+    },
+    {
+     "do": "talk",
+     "actor": "dschahan",
+     "env": [
+      0.046,
+      0.678,
+      1.0,
+      0.719,
+      1.0,
+      1.0,
+      1.0,
+      0.521,
+      0.301,
+      0.626,
+      0.176,
+      0.504,
+      0.512,
+      0.474,
+      0.387,
+      0.272,
+      0.28,
+      0.207,
+      0.087,
+      0.073,
+      0.033,
+      0.017,
+      0.011,
+      0.017,
+      0.018,
+      0.016,
+      0.001
+     ],
+     "fps": 12,
+     "t": 5.99
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "setting": "street_b",
+   "look": "bright_noon",
+   "duration": 3.8333333333333335,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan",
+     "robber_robber_rob",
+     "robber_robber_rob_b"
+    ],
+    "side": "right",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -35
+   },
+   "staging": [
+    {
+     "actor": "dschahan",
+     "at": "street_b_center",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:street_b_far",
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob",
+     "at": "street_b_right",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:street_b_near",
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "at": "street_b_right",
+     "offset": [
+      0.9,
+      0.0
+     ],
+     "heading": "toward:street_b_near",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan",
+     "name": "surprised",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob_b",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "chicken",
+     "actor": "dschahan",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "gesture",
+     "name": "give",
+     "duration": 1.2,
+     "t": 0.53
+    },
+    {
+     "do": "attach",
+     "prop": "chicken",
+     "actor": "robber_robber_rob",
+     "slot": "right_hand",
+     "t": 1.03
+    },
+    {
+     "do": "emotion",
+     "actor": "dschahan",
+     "name": "surprised",
+     "t": 1.08
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "move",
+     "path": [
+      [
+       -0.0,
+       0.0,
+       "street_b_path_end"
+      ]
+     ],
+     "speed": 1.64,
+     "t": 1.32
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "move",
+     "path": [
+      [
+       0.9,
+       0.0,
+       "street_b_path_end"
+      ]
+     ],
+     "speed": 1.64,
+     "t": 1.32
+    },
+    {
+     "actor": "dschahan",
+     "do": "gesture",
+     "name": "give",
+     "duration": 1.2,
+     "t": 1.53
+    },
+    {
+     "do": "attach",
+     "prop": "chicken",
+     "actor": "dschahan",
+     "slot": "right_hand",
+     "t": 2.03
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob",
+     "name": "surprised",
+     "t": 2.08
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "setting": "street_b",
+   "look": "bright_noon",
+   "duration": 3.5833333333333335,
+   "camera": {
+    "framing": "close",
+    "target": "dschahan",
+    "side": "left",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan",
+     "at": "street_b_center",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "chicken",
+     "actor": "dschahan",
+     "slot": "right_hand",
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 5.166666666666667,
+   "camera": {
+    "framing": "medium_wide",
+    "target": "dschahan_disguise",
+    "side": "right",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -35
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_front",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "move",
+     "path": [
+      [
+       -0.0,
+       0.0,
+       "robber_house_door"
+      ]
+     ],
+     "speed": 1.2,
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "setting": "robber_house_room",
+   "look": "bright_noon",
+   "duration": 6.916666666666667,
+   "camera": {
+    "framing": "medium_wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll"
+    ],
+    "side": "right",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -35
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_room_center",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_room_far",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:dschahan_disguise",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "scared",
+     "t": 0.0
+    },
+    {
+     "do": "talk",
+     "actor": "straw_doll",
+     "env": [
+      0.028,
+      0.663,
+      0.991,
+      1.0,
+      0.306,
+      0.105,
+      1.0,
+      1.0,
+      0.905,
+      0.411,
+      0.597,
+      0.435,
+      0.494,
+      0.466,
+      0.329,
+      0.226,
+      0.064,
+      0.027,
+      0.021,
+      0.016,
+      0.024,
+      0.02,
+      0.008,
+      0.0
+     ],
+     "fps": 12,
+     "t": 4.52
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 4.666666666666667,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll"
+    ],
+    "side": "left",
+    "angle": "low",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_stairs_bottom",
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:dschahan_disguise",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "move",
+     "path": [
+      [
+       0,
+       0,
+       "robber_house_stairs_bottom"
+      ],
+      [
+       0.0,
+       0.0,
+       "robber_house_stairs_top"
+      ]
+     ],
+     "speed": 1.6,
+     "t": 0.35
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "move",
+     "path": [
+      [
+       0.9,
+       0.0,
+       "robber_house_roof"
+      ]
+     ],
+     "speed": 1.21,
+     "t": 1.73
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 3.6666666666666665,
+   "camera": {
+    "framing": "medium_wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll"
+    ],
+    "side": "right",
+    "angle": "low",
+    "move": "static",
+    "azimuth": -35
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_stairs_top",
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "sly",
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 5.833333333333333,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll"
+    ],
+    "side": "left",
+    "angle": "top",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_stairs_bottom",
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:dschahan_disguise",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "gesture",
+     "name": "smear",
+     "duration": 2.0,
+     "t": 0.0
+    },
+    {
+     "do": "spread",
+     "duration": 5.233333333333333,
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "setting": "robber_house_room",
+   "look": "bright_noon",
+   "duration": 4.916666666666667,
+   "camera": {
+    "framing": "medium_wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll"
+    ],
+    "side": "right",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -35
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_room_center",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_room_far",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:dschahan_disguise",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "laughing",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "gesture",
+     "name": "reach",
+     "duration": 1.2,
+     "t": 0.37
+    },
+    {
+     "do": "attach",
+     "prop": "treasure",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.87
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "gesture",
+     "name": "reach",
+     "duration": 1.2,
+     "t": 1.11
+    },
+    {
+     "do": "attach",
+     "prop": "bag",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 1.61
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 3.5,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll"
+    ],
+    "side": "left",
+    "angle": "low",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_door",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "spread",
+     "duration": 1.0,
+     "t": -5.0
+    },
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "laughing",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "treasure",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "bag",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "dschahan_disguise",
+     "do": "move",
+     "path": [
+      [
+       -0.0,
+       0.0,
+       "robber_house_street"
+      ]
+     ],
+     "speed": 3.12,
+     "t": 1.15
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 6.916666666666667,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll",
+     "robber_robber_rob",
+     "robber_robber_rob_b"
+    ],
+    "side": "left",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_door",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob",
+     "at": "robber_house_street",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:dschahan_disguise",
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "at": "robber_house_street",
+     "offset": [
+      0.9,
+      0.0
+     ],
+     "heading": "toward:dschahan_disguise",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "spread",
+     "duration": 1.0,
+     "t": -5.0
+    },
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "laughing",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob_b",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "treasure",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "bag",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "move",
+     "path": [
+      [
+       0.9,
+       0.0,
+       "robber_house_door"
+      ]
+     ],
+     "speed": 1.2,
+     "t": 0.57
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "move",
+     "path": [
+      [
+       -0.9,
+       0.0,
+       "robber_house_door"
+      ]
+     ],
+     "speed": 1.2,
+     "t": 1.14
+    },
+    {
+     "do": "talk",
+     "actor": "robber_robber_rob",
+     "env": [
+      0.014,
+      0.792,
+      1.0,
+      0.129,
+      1.0,
+      0.991,
+      0.779,
+      0.236,
+      0.963,
+      0.965,
+      0.603,
+      0.196,
+      0.052,
+      0.013,
+      0.001
+     ],
+     "fps": 12,
+     "t": 5.24
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 4.416666666666667,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll",
+     "robber_robber_rob",
+     "robber_robber_rob_b"
+    ],
+    "side": "left",
+    "angle": "eye",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_door",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob",
+     "at": "robber_house_door",
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "heading": 90,
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "at": "robber_house_street",
+     "offset": [
+      0.9,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "spread",
+     "duration": 1.0,
+     "t": -5.0
+    },
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob_b",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "treasure",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "bag",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "gesture",
+     "name": "kick",
+     "duration": 0.9,
+     "t": 0.32
+    },
+    {
+     "do": "door",
+     "anim": "kick",
+     "duration": 0.15,
+     "t": 0.67
+    },
+    {
+     "do": "camera_shake",
+     "amount": 0.9,
+     "duration": 0.4,
+     "t": 0.67
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "move",
+     "path": [
+      [
+       0.0,
+       0.0,
+       "robber_house_stairs_bottom"
+      ]
+     ],
+     "speed": 1.21,
+     "t": 0.96
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "move",
+     "path": [
+      [
+       0.0,
+       0.8,
+       "robber_house_stairs_bottom"
+      ]
+     ],
+     "speed": 2.87,
+     "t": 0.96
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "move",
+     "path": [
+      [
+       0,
+       0,
+       "robber_house_stairs_bottom"
+      ],
+      [
+       0.0,
+       0.0,
+       "robber_house_stairs_top"
+      ]
+     ],
+     "speed": 2.57,
+     "t": 1.61
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "move",
+     "path": [
+      [
+       0,
+       0,
+       "robber_house_stairs_bottom"
+      ],
+      [
+       0.0,
+       0.8,
+       "robber_house_stairs_top"
+      ]
+     ],
+     "speed": 3.17,
+     "t": 1.61
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 9.666666666666666,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll",
+     "robber_robber_rob",
+     "robber_robber_rob_b"
+    ],
+    "side": "left",
+    "angle": "low",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      0.9,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob",
+     "at": "robber_house_stairs_bottom",
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "at": "robber_house_stairs_bottom",
+     "offset": [
+      0.0,
+      0.8
+     ],
+     "heading": -90,
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "spread",
+     "duration": 1.0,
+     "t": -5.0
+    },
+    {
+     "do": "door",
+     "anim": "open",
+     "duration": 0.1,
+     "t": -1.0
+    },
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob_b",
+     "name": "angry",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "treasure",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "bag",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "move",
+     "path": [
+      [
+       0.0,
+       0.8,
+       "robber_house_stairs_bottom"
+      ]
+     ],
+     "speed": 1.2,
+     "t": 0.85
+    },
+    {
+     "do": "talk",
+     "actor": "robber_robber_rob",
+     "env": [
+      0.019,
+      0.519,
+      0.27,
+      0.579,
+      1.0,
+      0.898,
+      0.882,
+      0.575,
+      0.08,
+      0.518,
+      0.835,
+      0.752,
+      0.341,
+      0.328,
+      0.289,
+      0.051,
+      0.41,
+      0.404,
+      0.425,
+      0.448,
+      0.287,
+      0.048,
+      0.238,
+      0.176,
+      0.161,
+      0.086,
+      0.051,
+      0.024,
+      0.013,
+      0.009,
+      0.012,
+      0.015,
+      0.011,
+      0.002
+     ],
+     "fps": 12,
+     "t": 6.35
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "setting": "robber_house",
+   "look": "bright_noon",
+   "duration": 7.083333333333333,
+   "camera": {
+    "framing": "wide",
+    "target": [
+     "dschahan_disguise",
+     "straw_doll",
+     "robber_robber_rob",
+     "robber_robber_rob_b"
+    ],
+    "side": "left",
+    "angle": "high",
+    "move": "static",
+    "azimuth": -145
+   },
+   "staging": [
+    {
+     "actor": "dschahan_disguise",
+     "at": "robber_house_roof",
+     "offset": [
+      -0.0,
+      0.0
+     ],
+     "heading": "toward:straw_doll",
+     "clip": "idle"
+    },
+    {
+     "actor": "straw_doll",
+     "at": "robber_house_roof",
+     "offset": [
+      0.9,
+      0.0
+     ],
+     "heading": -90,
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob",
+     "at": "robber_house_stairs_bottom",
+     "offset": [
+      0.0,
+      1.5
+     ],
+     "heading": "toward:robber_house_stairs_top",
+     "clip": "idle"
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "at": "robber_house_stairs_bottom",
+     "offset": [
+      0.0,
+      2.2
+     ],
+     "heading": "toward:robber_house_stairs_top",
+     "clip": "idle"
+    }
+   ],
+   "events": [
+    {
+     "do": "spread",
+     "duration": 1.0,
+     "t": -5.0
+    },
+    {
+     "do": "door",
+     "anim": "open",
+     "duration": 0.1,
+     "t": -1.0
+    },
+    {
+     "do": "emotion",
+     "actor": "dschahan_disguise",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "straw_doll",
+     "name": "sly",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob",
+     "name": "scared",
+     "t": 0.0
+    },
+    {
+     "do": "emotion",
+     "actor": "robber_robber_rob_b",
+     "name": "scared",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "soap",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "treasure",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "do": "attach",
+     "prop": "bag",
+     "actor": "dschahan_disguise",
+     "slot": "right_hand",
+     "t": 0.0
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "slip",
+     "stack": 0,
+     "t": 0.59
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "gesture",
+     "name": "flail",
+     "duration": 1.3,
+     "t": 0.59
+    },
+    {
+     "actor": "robber_robber_rob",
+     "do": "emotion",
+     "name": "scared",
+     "t": 0.59
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "slip",
+     "stack": 1,
+     "t": 1.18
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "gesture",
+     "name": "flail",
+     "duration": 1.3,
+     "t": 1.18
+    },
+    {
+     "actor": "robber_robber_rob_b",
+     "do": "emotion",
+     "name": "scared",
+     "t": 1.18
+    }
+   ]
+  }
+ ]
+}
