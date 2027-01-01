@@ -526,10 +526,10 @@ def camera_state(spec, t, dur, world, tls, shot_ctx):
     if isinstance(tg, list):
         pts = [tls[x].pos(t) if x in world.actors else world.resolve_point(x) for x in tg]
         size = max(world.actors[x].height for x in tg if x in world.actors)
-        tp = sum(pts, Vector()) / len(pts) + Vector((0, 0, 0.55 * size))
+        tp = sum(pts, Vector()) / len(pts) + Vector((0, 0, 0.45 * size))
         line = pts[-1] - pts[0]
         V = max(max(vis, 1.75) * size, (Vector((line.x, line.y, 0)).length * 1.3 + 1.2) * H_PX / W_PX)
-        V = max(V, max(q.z for q in pts) - min(q.z for q in pts) + 1.8 * size)
+        V = max(V, max(q.z for q in pts) - min(q.z for q in pts) + 2.6 * size)
         th = two = math.atan2(line.y, line.x)
     elif tg in world.actors:
         size = world.actors[tg].height
@@ -714,6 +714,7 @@ def main():
         setup_render(shot.get("look", "storybook_dusk"))
         place = story.get("places", {}).get(setting)
         if place:
+            sc.display.light_direction = (0.35, -0.5, 0.8)
             lin = P.srgb(place.get("sky", "#bcd8f2"))
             sc.world.color = lin
             bg = sc.world.node_tree.nodes.get("Background")

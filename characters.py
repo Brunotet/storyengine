@@ -150,15 +150,15 @@ def dress(actor, look):
     for s in ("Left", "Right"):
         sh, el, wr = J(s + "Arm"), J(s + "ForeArm"), J(s + "Hand")
         tip = wr + (wr - el).normalized() * 0.09 * k
-        add(tube(sh, el, 0.062 * k * fat, 0.043 * k * fat), top, joint_weights(sh, el, name(s + "Arm"), name("Spine2"), name(s + "ForeArm")))
-        add(tube(el, wr, 0.043 * k * fat, 0.033 * k), skin if outfit == "vest" else top, joint_weights(el, wr, name(s + "ForeArm"), name(s + "Arm"), name(s + "Hand")))
-        add(tube(wr, tip, 0.038 * k, 0.032 * k, 2), skin, lambda p, b=name(s + "Hand"): {b: 1.0})
+        add(tube(sh, el, 0.08 * k * fat, 0.057 * k * fat), top, joint_weights(sh, el, name(s + "Arm"), name("Spine2"), name(s + "ForeArm")))
+        add(tube(el, wr, 0.057 * k * fat, 0.044 * k), skin if outfit == "vest" else top, joint_weights(el, wr, name(s + "ForeArm"), name(s + "Arm"), name(s + "Hand")))
+        add(tube(wr, tip, 0.049 * k, 0.041 * k, 2), skin, lambda p, b=name(s + "Hand"): {b: 1.0})
         hp, kn, an, toe = J(s + "UpLeg"), J(s + "Leg"), J(s + "Foot"), J(s + "ToeBase")
-        add(tube(hp, kn, 0.09 * k * fat, 0.062 * k * fat), bottom, joint_weights(hp, kn, name(s + "UpLeg"), name("Hips"), name(s + "Leg")))
-        add(tube(kn, an, 0.062 * k * fat, 0.042 * k), bottom, joint_weights(kn, an, name(s + "Leg"), name(s + "UpLeg"), name(s + "Foot")))
+        add(tube(hp, kn, 0.11 * k * fat, 0.08 * k * fat), bottom, joint_weights(hp, kn, name(s + "UpLeg"), name("Hips"), name(s + "Leg")))
+        add(tube(kn, an, 0.08 * k * fat, 0.056 * k), bottom, joint_weights(kn, an, name(s + "Leg"), name(s + "UpLeg"), name(s + "Foot")))
         heel = Vector((an.x, an.y, 0.05 * k)) - f * 0.02 * k
         end = Vector((toe.x, toe.y, 0.043 * k)) + f * 0.06 * k
-        add(tube(heel, end, 0.053 * k, 0.043 * k, 3), shoes, lambda p, b=name(s + "Foot"): {b: 1.0})
+        add(tube(heel, end, 0.066 * k, 0.054 * k, 3), shoes, lambda p, b=name(s + "Foot"): {b: 1.0})
     hem = {"tunic": 0.34, "dress": 0.8, "robe": 0.9}.get(outfit)
     hips = J("Hips")
     if hem:
@@ -198,7 +198,7 @@ def dress(actor, look):
     body.matrix_parent_inverse = mw.inverted()
     body.modifiers.new("rig", "ARMATURE").object = arm
 
-    R = 0.145 * k * (1.12 if look.get("age") == "child" else 1.0)
+    R = 0.17 * k * (1.12 if look.get("age") == "child" else 1.0)
     head = bpy.data.objects.new(actor.id + "_head", None)
     coll.objects.link(head)
     pb = actor.pb["Head"]
@@ -258,6 +258,7 @@ def dress(actor, look):
             put(tube(Vector((0, 0.6 * R, -0.9 * R)), Vector((0, 0.7 * R, -1.8 * R)), 0.4 * R, 0.1 * R, 4), hc)
     actor.face = dict(eyes=eyes, brows=brows, mouth=mouth, R=R, phase=(len(actor.id) * 0.7) % 3.1)
     actor.nodes = kids(actor.root)
+    actor.height = head_b.z + 2 * R  # frame shots around the visible head
 
 
 def animate(actor, mood, previous, blend, talk, t):

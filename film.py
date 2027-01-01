@@ -69,7 +69,7 @@ PERSON = O(id=ID, gender=E(["male", "female"]), age=E(["child", "adult", "old"])
 
 
 def cast_schema(n):
-    return O(characters=Arr(PERSON, 1, 7), objects=Arr(O(id=ID, color=COL, parts=Arr(PART, 1, 8)), 0, 6),
+    return O(characters=Arr(PERSON, 1, 7), objects=Arr(O(id=ID, color=COL, parts=Arr(PART, 1, 5)), 0, 5),
              places=Arr(O(id=ID, type=E(SPOTS), ground=COL, sky=COL, features=Arr(E(FEATURES), 1, 3)), 1, 4), beat_places=Arr(ID, n, n))
 
 
@@ -354,7 +354,7 @@ def compile_film(cast, texts, raws):
         elif target not in pos:
             target = present[0]
         if fallers:
-            target, cam["framing"] = fallers[:4] if len(fallers) > 1 else fallers[0], "wide"
+            target, cam["framing"] = present[:4] if len(present) > 1 else present[0], "wide"
         elif len(present) > 1 and cam["framing"] not in ("close", "extreme_close"):
             target = present[:4]
             if cam["framing"] == "medium":
@@ -392,6 +392,7 @@ def compile_film(cast, texts, raws):
         for t, name in sounds:
             A.place(track, A.effect(name), t)
         A.save("out/%s.wav" % sid, track)
+        log("audio %s: narration %.1fs peak %.2f, character line: %s" % (sid, len(narr) / A.SR, abs(narr).max(), said is not None))
         elapsed += dur
         events.sort(key=lambda e: e["t"])
         shots.append({"id": sid, "setting": pid, "look": "bright_noon", "duration": dur, "camera": cam, "staging": staging, "events": events})
@@ -406,7 +407,7 @@ def compile_film(cast, texts, raws):
 def direct(story):
     texts = beats(story)
     numbered = "\n".join("%d. %s" % (i + 1, t) for i, t in enumerate(texts))
-    cast = clean(ask("STORY: %s\n\nThe film has these %d sentences, one shot each:\n%s\n\nCast it. characters: every person, each clearly different, dressed for the story's time and place. objects: every thing the story needs, built from simple shapes (pos = centre of the part, z up from the ground, size in metres; a chicken is about 0.35 long and 0.4 high). places: only those needed. beat_places: the place id for each sentence in order." % (story, len(texts), numbered), cast_schema(len(texts)), 2600))
+    cast = clean(ask("STORY: %s\n\nThe film has these %d sentences, one shot each:\n%s\n\nCast it. characters: every person, each clearly different, dressed for the story's time and place. objects: every thing the story needs, built from simple shapes (pos = centre of the part, z up from the ground, size in metres; a chicken is about 0.35 long and 0.4 high). places: only those needed. beat_places: the place id for each sentence in order." % (story, len(texts), numbered), cast_schema(len(texts)), 5000))
     log("CAST", json.dumps(cast))
     who = ", ".join("%s (%s %s, %s, %s)" % (c["id"], c["age"], c["gender"], c["outfit"], c["headwear"]) for c in cast["characters"])
     things = ", ".join(o["id"] for o in cast["objects"])
