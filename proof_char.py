@@ -25,15 +25,19 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read()
 
 
-addons = os.path.join(os.environ["BLENDER_USER_SCRIPTS"], "addons")
-shutil.copytree("/tmp/mpfb2/src/mpfb", addons + "/mpfb", dirs_exist_ok=True)
-bpy.utils.refresh_script_paths()
-sys.path.insert(0, addons)
-addon_utils.enable("mpfb", default_set=True, handle_error=lambda e: traceback.print_exc())
-from mpfb.services.humanservice import HumanService
-from mpfb.services.locationservice import LocationService
-from mpfb.services.targetservice import TargetService
+ext = bpy.utils.user_resource("EXTENSIONS", path="user_default", create=True)
+shutil.copytree("/tmp/mpfb2/src/mpfb", ext + "/mpfb", dirs_exist_ok=True)
+repos = bpy.context.preferences.extensions.repos
+log("repos", [(r.module, r.enabled) for r in repos])
+if not any(r.module == "user_default" for r in repos):
+    repos.new(name="User Default", module="user_default")
+addon_utils.extensions_refresh(ensure_wheels=False)
+addon_utils.enable("bl_ext.user_default.mpfb", default_set=True, handle_error=lambda e: traceback.print_exc())
+from bl_ext.user_default.mpfb.services.humanservice import HumanService
+from bl_ext.user_default.mpfb.services.locationservice import LocationService
+from bl_ext.user_default.mpfb.services.targetservice import TargetService
 
+log("location api", [n for n in dir(LocationService) if "user" in n])
 data = LocationService.get_user_data()
 log("user data", data)
 for n in ("create_human", "add_builtin_rig", "add_mhclo_asset", "set_character_skin"):
