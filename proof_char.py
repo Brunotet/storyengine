@@ -12,8 +12,8 @@ import traceback
 import urllib.request
 import zipfile
 
-import addon_utils
 import bpy
+import addon_utils
 from mathutils import Vector
 
 
