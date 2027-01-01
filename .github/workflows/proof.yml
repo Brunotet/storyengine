@@ -1,0 +1,40 @@
+name: proof
+on:
+  push:
+    paths: [.github/workflows/proof.yml, proof_char.py, proof_voice.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  character:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BLENDER_USER_SCRIPTS: /tmp/bscripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6
+      - run: pip install -q -r requirements.txt
+      - run: git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2 && mkdir -p /tmp/bscripts/addons /tmp/proof
+      - run: python proof_char.py 2>&1 | grep -vE '^(Fra|Sample)' | tee /tmp/proof/log.txt
+      - if: always()
+        run: |
+          cd /tmp/proof && git init -q -b proofchar && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm proof && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git proofchar
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && mkdir -p /tmp/proof
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q chatterbox-tts
+      - run: set -o pipefail; python proof_voice.py 2>&1 | tail -40 | tee /tmp/proof/log.txt && ffmpeg -loglevel error -i /tmp/proof/voice.wav -b:a 128k /tmp/proof/voice.mp3
+      - if: always()
+        run: |
+          cd /tmp/proof && git init -q -b proofvoice && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm proof && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git proofvoice
