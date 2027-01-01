@@ -26,3 +26,20 @@ llm 453s out=557
 SHOT 12 {"camera": {"framing": "wide", "target": "door", "side": "left", "angle": "eye", "move": "static"}, "staging": [{"id": "dschahan_disguise", "at": "door", "face": "straw_doll", "mood": "sly", "holds": "treasure"}, {"id": "straw_doll", "at": "roof", "face": "dschahan", "mood": "sly", "holds": "none"}, {"id": "robber_robber_rob", "at": "street", "face": "dschahan", "mood": "angry", "holds": "none"}, {"id": "robber_robber_rob_b", "at": "street", "face": "dschahan", "mood": "angry", "holds": "none"}], "events": [{"t": 0.1, "who": "robber_robber_rob", "do": "kick_door", "to": "door"}, {"t": 0.3, "who": "robber_robber_rob", "do": "walk", "to": "stairs_bottom"}, {"t": 0.3, "who": "robber_robber_rob_b", "do": "walk", "to": "stairs_bottom"}, {"t": 0.5, "who": "robber_robber_rob", "do": "walk", "to": "stairs_top"}, {"t": 0.5, "who": "robber_robber_rob_b", "do": "walk", "to": "stairs_top"}], "line": {"who": "none", "text": ""}}
 llm 395s out=445
 SHOT 13 {"camera": {"framing": "wide", "target": "stairs_bottom", "side": "left", "angle": "low", "move": "static"}, "staging": [{"id": "dschahan_disguise", "at": "roof", "face": "straw_doll", "mood": "sly", "holds": "none"}, {"id": "straw_doll", "at": "roof", "face": "straw_doll", "mood": "sly", "holds": "none"}, {"id": "robber_robber_rob", "at": "stairs_bottom", "face": "robber_robber_rob", "mood": "angry", "holds": "none"}, {"id": "robber_robber_rob_b", "at": "stairs_bottom", "face": "robber_robber_rob_b", "mood": "angry", "holds": "none"}], "events": [{"t": 0.1, "who": "robber_robber_rob", "do": "walk", "to": "stairs_bottom"}, {"t": 0.2, "who": "robber_robber_rob_b", "do": "walk", "to": "stairs_bottom"}], "line": {"who": "robber_robber_rob", "text": "We'll show that brat who's been mocking us!"}}
+llm 440s out=516
+SHOT 14 {"camera": {"framing": "wide", "target": "stairs_top", "side": "left", "angle": "high", "move": "static"}, "staging": [{"id": "dschahan_disguise", "at": "roof", "face": "straw_doll", "mood": "sly", "holds": "none"}, {"id": "straw_doll", "at": "roof", "face": "straw_doll", "mood": "sly", "holds": "none"}, {"id": "robber_robber_rob", "at": "stairs_top", "face": "straw_doll", "mood": "scared", "holds": "none"}, {"id": "robber_robber_rob_b", "at": "stairs_top", "face": "straw_doll", "mood": "scared", "holds": "none"}], "events": [{"t": 0.1, "who": "robber_robber_rob", "do": "slip", "to": "none"}, {"t": 0.2, "who": "robber_robber_rob_b", "do": "slip", "to": "none"}, {"t": 0.3, "who": "robber_robber_rob", "do": "drop", "to": "none"}, {"t": 0.4, "who": "robber_robber_rob_b", "do": "drop", "to": "none"}], "line": {"who": "none", "text": "none"}}
+audio s01: narration 5.6s peak 0.55, character line: True
+audio s02: narration 3.2s peak 0.62, character line: False
+audio s03: narration 2.9s peak 0.47, character line: False
+audio s04: narration 4.5s peak 0.54, character line: False
+audio s05: narration 4.1s peak 0.55, character line: True
+audio s06: narration 4.0s peak 0.42, character line: False
+audio s07: narration 3.0s peak 0.52, character line: False
+audio s08: narration 5.2s peak 0.48, character line: False
+audio s09: narration 4.2s peak 0.48, character line: False
+audio s10: narration 2.8s peak 0.47, character line: False
+audio s11: narration 4.8s peak 0.52, character line: True
+audio s12: narration 3.8s peak 0.51, character line: False
+audio s13: narration 6.0s peak 0.54, character line: True
+audio s14: narration 6.4s peak 0.44, character line: False
+RENDERED s01
