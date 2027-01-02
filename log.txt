@@ -1,0 +1,75 @@
+repos [('blender_org', True), ('user_default', True), ('system', True)]
+Log config does not exist. Creating empty template.
+Will rewrite log config /home/runner/.config/blender/5.0/mpfb/config/log_levels.json
+[WARN ] services.locationservice ...............: User home directory does not exist /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+location api ['_check_set_mh_user_dir', '_mh_auto_user_data', '_mh_user_data', '_user_cache', '_user_config', '_user_data', '_user_home', 'get_mh_user_data', 'get_user_cache', 'get_user_config', 'get_user_data', 'get_user_home', 'is_mh_auto_user_data_enabled', 'is_mh_user_data_enabled', 'update_mh_user_data_if_relevant']
+user data /home/runner/.config/blender/5.0/extensions/.user/user_default/mpfb/data
+create_human (mask_helpers: bool = True, detailed_helpers: bool = True, extra_vertex_groups: bool = True, feet_on_ground: bool = True, scale: float = 0.1, macro_detail_dict: dict[str, typing.Any] | None = None) -> _bpy_types.Object
+add_builtin_rig (basemesh: _bpy_types.Object, rig_name: str, *, import_weights: bool = True, operator: _bpy_types.Operator | None = None) -> _bpy_types.Object | None
+add_mhclo_asset (mhclo_file: str, basemesh: _bpy_types.Object, asset_type: str = 'Clothes', subdiv_levels: int = 1, material_type: str = 'MAKESKIN', alternative_materials: dict[str, str] | None = None, color_adjustments: dict[str, dict[str, typing.Any]] | None = None, set_up_rigging: bool = True, interpolate_weights: bool = True, import_subrig: bool = True, import_weights: bool = True, *, operator: _bpy_types.Operator | None = None) -> _bpy_types.Object
+set_character_skin (mhmat_file: str | None, basemesh: _bpy_types.Object, bodyproxy: _bpy_types.Object | None = None, skin_type: str = 'ENHANCED_SSS', material_instances: bool = True, slot_overrides: dict[str, dict[str, typing.Any]] | None = None, *, operator: _bpy_types.Operator | None = None) -> None
+pack pages 67 ['/assets/assetpacks/animal01.html', '/assets/assetpacks/animal02.html', '/assets/assetpacks/animal03.html', '/assets/assetpacks/animal04.html', '/assets/assetpacks/arms01.html', '/assets/assetpacks/bodyparts01.html', '/assets/assetpacks/bodyparts02.html', '/assets/assetpacks/bodyparts03.html', '/assets/assetpacks/bodyparts04.html', '/assets/assetpacks/bodyparts05.html', '/assets/assetpacks/bodyparts06.html', '/assets/assetpacks/cheek01.html', '/assets/assetpacks/dress01.html', '/assets/assetpacks/dress02.html', '/assets/assetpacks/dress03.html', '/assets/assetpacks/ears01.html', '/assets/assetpacks/equipment01.html', '/assets/assetpacks/equipment02.html', '/assets/assetpacks/equipment03.html', '/assets/assetpacks/eyebrows01.html', '/assets/assetpacks/eyelashes01.html', '/assets/assetpacks/faceunits01.html', '/assets/assetpacks/faq.html', '/assets/assetpacks/glasses01.html', '/assets/assetpacks/glasses02.html', '/assets/assetpacks/gloves01.html', '/assets/assetpacks/hair01.html', '/assets/assetpacks/hair02.html', '/assets/assetpacks/hair03.html', '/assets/assetpacks/haireditor.html']
+zips ['https://files1.makehumancommunity.org/functional/faceunits01.zip', 'https://files1.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip', 'https://files1.makehumancommunity.org/asset_packs/pants01/pants01_cc0.zip', 'https://files1.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip', 'https://files1.makehumancommunity.org/asset_packs/shoes01/shoes01_cc0.zip', 'https://files1.makehumancommunity.org/asset_packs/suits01/suits01_cc0.zip', 'https://files1.makehumancommunity.org/functional/visemes01.zip', 'https://files1.makehumancommunity.org/functional/visemes02.zip']
+unpacked faceunits01.zip 1s
+unpacked makehuman_system_assets_cc0.zip 271s
+unpacked pants01_cc0.zip 22s
+unpacked shirts01_cc0.zip 24s
+unpacked shoes01_cc0.zip 80s
+unpacked suits01_cc0.zip 41s
+unpacked visemes01.zip 1s
+unpacked visemes02.zip 1s
+human Human 19158
+rig 52 ['mixamorig:Hips', 'mixamorig:LeftUpLeg', 'mixamorig:LeftLeg', 'mixamorig:LeftFoot', 'mixamorig:LeftToeBase', 'mixamorig:RightUpLeg']
+clothes 65 ['cortu_cargo_pants.mhclo', 'cortu_floppy_overknee_shoes.mhclo', 'cortu_jeans_shorts.mhclo', 'cortu_t-bar.mhclo', 'culturalibre_hero_boots_1.mhclo', 'culturalibre_hero_boots_2.mhclo', 'culturalibre_hero_boots_3.mhclo', 'culturalibre_hero_boots_4.mhclo', 'culturalibre_hero_boots_5.mhclo', 'culturalibre_heroine_boots_1.mhclo', 'culturalibre_heroine_boots_2.mhclo', 'culturalibre_heroine_boots_3.mhclo', 'culturalibre_heroine_boots_4.mhclo', 'culturalibre_male_boots.mhclo', 'elvs_crude_t-shirt_male.mhclo', 'fedora01.mhclo', 'fedora_cocked.mhclo', 'female_casualsuit01.mhclo', 'female_casualsuit02.mhclo', 'female_elegantsuit01.mhclo', 'female_sportsuit01.mhclo', 'grinsegold_female_pirate_boots.mhclo', 'joepal_crude_t-shirt_female.mhclo', 'male_casualsuit01.mhclo', 'male_casualsuit02.mhclo']
+eyes 2 ['high-poly.mhclo', 'low-poly.mhclo']
+hair 10 ['afro01.mhclo', 'bob01.mhclo', 'bob02.mhclo', 'braid01.mhclo', 'long01.mhclo', 'ponytail01.mhclo', 'short01.mhclo', 'short02.mhclo', 'short03.mhclo', 'short04.mhclo']
+eyebrows 12 ['eyebrow001.mhclo', 'eyebrow002.mhclo', 'eyebrow003.mhclo', 'eyebrow004.mhclo', 'eyebrow005.mhclo', 'eyebrow006.mhclo', 'eyebrow007.mhclo', 'eyebrow008.mhclo', 'eyebrow009.mhclo', 'eyebrow010.mhclo', 'eyebrow011.mhclo', 'eyebrow012.mhclo']
+eyelashes 4 ['eyelashes01.mhclo', 'eyelashes02.mhclo', 'eyelashes03.mhclo', 'eyelashes04.mhclo']
+teeth 6 ['teeth_base.mhclo', 'teeth_shape01.mhclo', 'teeth_shape02.mhclo', 'teeth_shape03.mhclo', 'teeth_shape04.mhclo', 'teeth_shape05.mhclo']
+skins 23 ['middleage_african_female.mhmat', 'middleage_african_male.mhmat', 'middleage_asian_female.mhmat', 'middleage_asian_male.mhmat', 'middleage_caucasian_female.mhmat', 'middleage_caucasian_male.mhmat', 'old_african_female.mhmat', 'old_african_male.mhmat', 'old_asian_female.mhmat', 'old_asian_male.mhmat', 'old_caucasian_female.mhmat', 'old_caucasian_male.mhmat', 'toon01.mhmat', 'young_african_female.mhmat', 'young_african_male.mhmat', 'young_asian_female.mhmat', 'young_asian_male.mhmat', 'young_caucasian_female.mhmat', 'young_caucasian_female2.mhmat', 'young_caucasian_female_special_suit.mhmat', 'young_caucasian_male.mhmat', 'young_caucasian_male2.mhmat', 'young_caucasian_male_special_suit.mhmat']
+added high-poly.mhclo
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+added eyebrow001.mhclo
+added eyelashes01.mhclo
+added teeth_base.mhclo
+added short02.mhclo
+added female_casualsuit01.mhclo
+added shoes01.mhclo
+skin young_african_male.mhmat
+face units 51 ['mouthSmileLeft.target', 'jawRight.target', 'eyeLookUpLeft.target', 'noseSneerLeft.target', 'mouthUpperUpRight.target', 'eyeLookDownRight.target', 'eyeLookInRight.target', 'browDownRight.target', 'mouthFunnel.target', 'jawOpen.target', 'mouthDimpleRight.target', 'eyeSquintRight.target']
+load_target (blender_object: _bpy_types.Object | None, full_path: str, *, weight: float = 0.0, name: str | None = None) -> bpy.types.ShapeKey
+expression browDownRight.target
+expression browDownLeft.target
+expression mouthFrownRight.target
+expression mouthFrownLeft.target
+expression eyeSquintRight.target
+expression eyeSquintLeft.target
+expression noseSneerLeft.target
+expression noseSneerRight.target
+expression jawOpen.target
+height 1.7291079759597778
+/home/runner/work/storyengine/storyengine/proof_char.py:162: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes = True
+/home/runner/work/storyengine/storyengine/proof_char.py:169: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+08:28.662  render           | Saved: '/tmp/proof/close.png'
+rendered close 29s
+08:49.757  render           | Saved: '/tmp/proof/full.png'
+rendered full 21s
+OBJ import of 'base.obj' took 10.34 ms
+OBJ import of 'high-poly.obj' took 1.46 ms
+OBJ import of 'eyebrow001.obj' took 0.32 ms
+OBJ import of 'eyelashes01.obj' took 0.37 ms
+OBJ import of 'teeth_base.obj' took 2.54 ms
+OBJ import of 'short02.obj' took 1.41 ms
+OBJ import of 'female_casualsuit01.obj' took 1.70 ms
+OBJ import of 'shoes01.obj' took 1.32 ms
